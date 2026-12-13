@@ -5,7 +5,7 @@ import Link from "next/link";
 import ScreenshotGallery from "@/components/ScreenshotGallery";
 import VideoDemo from "@/components/VideoDemo";
 import FaqList from "@/components/FaqList";
-import { RicordaEdizione } from "@/components/DownloadLinks";
+import { DemoLink, RicordaEdizione } from "@/components/DownloadLinks";
 import {
   ArrowRight,
   Baby,
@@ -17,16 +17,19 @@ import {
   Download,
   FolderInput,
   Lock,
+  MonitorPlay,
   Paperclip,
 } from "lucide-react";
 
+// Titolo con la query più cercata in testa ("software ginecologia", l'unica
+// delle varianti con suggerimenti di Google al 30/11/2026, come fa ArzaMed) e
+// sotto i ~600px che Google mostra: il vecchio da 72 caratteri veniva tagliato.
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Gestionale per Ginecologi | Software Ginecologia e Ostetricia — Corioli",
+    absolute: "Software Ginecologia e Ostetricia: gestionale medico | Corioli",
   },
   description:
-    "Gestionale per ginecologi e ostetrici: cartella ostetrica, biometria e peso fetale con Hadlock, flussimetria ombelicale e referti PDF. Prova gratuita 30 giorni.",
+    "Software di ginecologia e ostetricia: cartella clinica ginecologica e ostetrica, biometria e peso fetale con Hadlock, referti PDF. Prova gratuita di 30 giorni.",
   keywords: [
     "gestionale per ginecologi",
     "software ginecologia",
@@ -46,7 +49,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...pageOpenGraph,
-    title: "Gestionale per Ginecologi | Software Ginecologia e Ostetricia — Corioli",
+    title: "Software Ginecologia e Ostetricia: gestionale medico | Corioli",
     description:
       "Cartella ostetrica elettronica, biometria e peso fetale con i percentili di Hadlock, flussimetria ombelicale e referti PDF in un unico software desktop. Prova gratuita di 30 giorni.",
     url: `${SITE_URL}/ginecologia`,
@@ -125,7 +128,7 @@ const faqs = [
   {
     question: "Quanto costa un gestionale per ginecologi?",
     answer:
-      "In Italia i gestionali medici vanno da circa 10€ al mese per soluzioni generaliste fino a 99€-499€ al mese per piattaforme pensate per poliambulatori. Corioli costa 30€ al mese, tutto incluso: cartella clinica elettronica illimitata, anagrafica pazienti, refertazione PDF e calcolatori fetali, senza moduli a pagamento né costi di attivazione.",
+      "Corioli costa 30€ al mese, tutto incluso: cartella clinica elettronica illimitata, anagrafica pazienti, refertazione PDF e calcolatori fetali, senza moduli a pagamento né costi di attivazione. La prova gratuita dura 30 giorni, senza carta di credito.",
   },
   {
     question: "Come si scarica il gestionale per ginecologi di Corioli?",
@@ -412,12 +415,21 @@ export default function GinecologiaPage() {
             />
 
             <div className="mt-10 sm:mt-12 flex flex-col items-center text-center px-2">
-              <Link
-                href="/download"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-brand-700 transition-colors shadow-soft hover:shadow-md text-base"
-              >
-                Inizia la prova gratuita <ArrowRight size={20} />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+                <Link
+                  href="/download"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-brand-700 transition-colors shadow-soft hover:shadow-md text-base"
+                >
+                  Inizia la prova gratuita <ArrowRight size={20} />
+                </Link>
+                <DemoLink
+                  edizione="ginecologia"
+                  location="ginecologia_hero"
+                  className="inline-flex items-center justify-center gap-2 text-brand-800 bg-white border-2 border-brand-700 px-6 py-3 sm:py-4 rounded-xl font-semibold hover:bg-brand-50 transition-colors"
+                >
+                  <MonitorPlay size={18} aria-hidden="true" /> Prova la demo nel browser
+                </DemoLink>
+              </div>
               <p className="text-sm text-gray-500 mt-4 flex flex-col sm:flex-row sm:justify-center gap-1 sm:gap-2">
                 <span>Microsoft Store · 30 giorni di prova gratuita, senza carta di credito</span>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
@@ -441,7 +453,8 @@ export default function GinecologiaPage() {
         <section className="max-w-4xl mx-auto px-6 md:px-12 pt-8 md:pt-12 mb-24 md:mb-32">
           <p className="text-lg md:text-xl text-gray-600 leading-relaxed text-center text-balance mb-10 md:mb-12">
             Corioli è il software per lo studio di ginecologia e ostetricia:
-            visite ginecologiche e ostetriche con l&apos;anamnesi che imposti tu,
+            cartella clinica ginecologica e ostetrica, visite con l&apos;anamnesi
+            che imposti tu,
             biometria e peso fetale con i percentili di Hadlock, flussimetria
             ombelicale e referti PDF pronti da consegnare. I dati delle
             pazienti restano nel tuo studio.

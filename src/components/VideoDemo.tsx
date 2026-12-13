@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 import { Pause, Play } from "lucide-react";
 import type { Edizione } from "@/lib/ms-store";
 
@@ -36,6 +36,9 @@ function Video({
   useEffect(() => {
     const el = video.current;
     if (!el) return;
+    // Chi ha chiesto al sistema di ridurre il movimento vede il poster e
+    // avvia il video dal pulsante.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) pausaUtente.current = true;
     // Dei due video ne è visibile uno solo (l'altro è display:none): quello
     // nascosto non scarica nulla oltre al poster.
     const io = new IntersectionObserver(

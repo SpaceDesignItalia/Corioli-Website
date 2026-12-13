@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 import { useEffect } from "react";
 import { MS_STORE_URL, type Edizione } from "@/lib/ms-store";
 
@@ -54,6 +54,24 @@ export function StoreLink({ edizione, location, className, children }: DownloadL
           location,
         })
       }
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+// Demo online (public/demo/<edizione>): un'altra applicazione, quindi link
+// normale e non next/link. Si apre in una nuova scheda: la demo registra la
+// sua navigazione e "indietro" non riporterebbe subito alla pagina con il
+// download. Da telefono e l'unico modo di provare Corioli subito.
+export function DemoLink({ edizione, location, className, children }: DownloadLinkProps) {
+  return (
+    <a
+      href={`/demo/${edizione}/`}
+      target="_blank"
+      rel="noopener"
+      onClick={() => posthog.capture("demo_online_opened", { edition: edizione, location })}
       className={className}
     >
       {children}

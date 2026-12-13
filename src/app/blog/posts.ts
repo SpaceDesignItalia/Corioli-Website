@@ -47,6 +47,9 @@ export type BlogSource = {
 export type BlogPost = {
   slug: string;
   title: string;
+  // Titolo più corto per il tag <title> quando `title` supera i ~65 caratteri
+  // che Google mostra; l'H1 dell'articolo resta `title`.
+  seoTitle?: string;
   description: string;
   // Breve estratto mostrato nella griglia degli articoli.
   excerpt: string;
@@ -84,8 +87,118 @@ export type BlogPost = {
 // Ordine: dal più recente al meno recente.
 export const posts: BlogPost[] = [
   {
+    slug: "cartella-ostetrica-cosa-contiene",
+    title: "Cartella ostetrica: cosa contiene e cosa registrare a ogni controllo",
+    seoTitle: "Cartella ostetrica: cosa contiene e cosa registrare",
+    description:
+      "Cosa registrare nella cartella ostetrica dal primo bilancio di salute al terzo trimestre, secondo la linea guida ISS Gravidanza fisiologica 2025-2026.",
+    excerpt:
+      "Anamnesi, BMI, pressione, esami, screening ed ecografie: cosa va scritto in cartella e quando, con le raccomandazioni aggiornate della linea guida italiana sulla gravidanza fisiologica.",
+    date: "30 Novembre 2026",
+    isoDate: "2026-11-30",
+    category: "Ostetricia",
+    lead: "La cartella ostetrica è la documentazione che segue una gravidanza dal primo incontro al parto: anamnesi, esami, ecografie, screening e scelte condivise con la donna. In Italia cosa offrire e quando lo dice la linea guida ISS-SNLG Gravidanza fisiologica, aggiornata in tre parti fra il 2023 e il 2026. Qui trovi cosa registrare al primo bilancio di salute, a ogni controllo e alle ecografie, con le raccomandazioni testuali e la loro forza.",
+    keyPoints: [
+      "La linea guida ISS-SNLG Gravidanza fisiologica raccomanda non meno di otto bilanci di salute in gravidanza, preferibilmente in presenza.",
+      "Al primo bilancio vanno registrati anamnesi, BMI, fattori di rischio per la crescita fetale e il counselling sullo screening delle trisomie e delle anomalie strutturali; l'emocromo si fa alla prima visita e di nuovo a 28 settimane.",
+      "A ogni bilancio: pressione arteriosa, esame standard delle urine, screening di depressione e ansia, valutazione della violenza domestica e dei fattori sociali complessi. Il peso non va misurato a ogni bilancio nelle donne normopeso.",
+      "Le ecografie raccomandate sono fra 11+0 e 13+6 settimane, che data la gravidanza con la CRL, e fra 19+0 e 21+0; nel terzo trimestre solo su indicazione clinica, con la lunghezza fondo-sinfisi su un grafico dopo le 24 settimane.",
+      "La documentazione del percorso nascita va affidata alla donna; se è elettronica, le va consegnata una copia integrale.",
+    ],
+    sections: [
+      {
+        title: "Cos'è la cartella ostetrica",
+        body: "È la documentazione clinica della gravidanza: chi la segue ci scrive la storia della donna, la datazione, ogni controllo, gli esami, le ecografie e le decisioni prese insieme. La linea guida non impone un modulo: ospedali, consultori e Regioni usano i propri modelli, e nello studio privato è il ginecologo a decidere come tenerla.\n\nLa linea guida italiana dice però due cose su come conservarla. La documentazione dell'intero percorso nascita deve essere affidata alla donna, e se è raccolta in formato elettronico le va consegnata una copia integrale di tutte le informazioni archiviate: sono due raccomandazioni forti della parte aggiornata nel 2025. Per quanto tempo lo studio deve conservare la propria copia lo spieghiamo in [Per quanto tempo conservare la cartella clinica](/blog/conservazione-cartella-clinica-studio-privato).",
+      },
+      {
+        title: "Il primo bilancio di salute",
+        body: "Il primo incontro fissa il punto di partenza. In cartella vanno l'anamnesi familiare, personale e ostetrica, con gravidanze, parti, aborti e interruzioni precedenti; la data dell'ultima mestruazione e il modo del concepimento, che servono alla datazione; il BMI, che la linea guida raccomanda di misurare a tutte proprio al primo bilancio; e la valutazione dei fattori di rischio per le alterazioni della crescita fetale, da ripetere nel corso della gravidanza.\n\nAl primo bilancio va anche offerto, e documentato, il counselling sul percorso di screening e diagnosi delle trisomie 21, 18 e 13 e delle anomalie strutturali: come si fanno i test, quanto sono accurati, quali risultati possono dare e cosa succede dopo. Il percorso di screening va offerto a tutte entro 13+6 settimane.\n\nFra gli esami, l'emocromo per l'anemia da carenza di ferro va offerto alla prima visita, possibilmente nel primo trimestre, e di nuovo a 28 settimane. Gli screening delle infezioni sono nella prima parte della linea guida, rivista il 30 luglio 2026: per esempio lo screening dell'HIV va offerto a tutte alla prima visita prenatale e, con fattori di rischio, anche nel terzo trimestre.",
+      },
+      {
+        title: "Cosa registrare e quando",
+        body: "La tabella riassume le raccomandazioni della seconda parte (SNLG 1/2025) e della terza (SNLG 1/2026) che riguardano i dati da raccogliere. Forte o condizionata è la forza che la linea guida dà a ciascuna.",
+        table: {
+          caption: "Cosa registrare nella cartella ostetrica e quando, secondo la linea guida ISS-SNLG Gravidanza fisiologica",
+          columns: ["Dato o esame", "Quando", "Raccomandazione"],
+          rows: [
+            ["Indice di massa corporea", "Primo bilancio di salute", "Forte"],
+            ["Peso", "Non a ogni bilancio nelle donne normopeso (BMI 18,5-24,9)", "Condizionata"],
+            ["Pressione arteriosa", "A ogni bilancio, con metodo accurato e strumenti validati", "Forte"],
+            ["Esame standard delle urine", "A ogni bilancio", "Buona pratica clinica"],
+            ["Emocromo", "Prima visita (possibilmente nel primo trimestre) e 28 settimane", "Condizionata"],
+            ["Screening di depressione e ansia", "A ogni bilancio e fino a un anno dopo il parto", "Forte"],
+            ["Violenza domestica e fattori sociali complessi", "A ogni bilancio", "Forte"],
+            ["Esame del seno, pelvimetria, esplorazione vaginale", "Non di routine", "Forte"],
+            ["Ecografia per datazione e anomalie strutturali", "Fra 11+0 e 13+6 settimane", "Forte"],
+            ["Ecografia per anomalie strutturali", "Fra 19+0 e 21+0 settimane", "Forte"],
+            ["Lunghezza fondo-sinfisi su grafico", "Dopo 24 settimane, ad almeno 2 settimane di distanza", "Forte"],
+            ["Ecografia di crescita nel terzo trimestre", "Solo con indicazione clinica", "Condizionata"],
+          ],
+          note: "Fonte: Istituto Superiore di Sanità, linea guida Gravidanza fisiologica, parte 2 (SNLG 1/2025, revisione del 30 luglio 2026) e parte 3 (SNLG 1/2026).",
+        },
+      },
+      {
+        title: "A ogni controllo",
+        body: "La linea guida raccomanda non meno di otto bilanci di salute, preferibilmente in presenza, che possono essere integrati da incontri a distanza. A ognuno vanno misurate e registrate la pressione arteriosa e l'esame standard delle urine.\n\nIl peso no, almeno nelle donne normopeso: la misurazione routinaria a ogni bilancio non è raccomandata con BMI fra 18,5 e 24,9, perché mancano prove su quali siano gli aumenti ottimali settimana per settimana. A tutte vanno date informazioni su alimentazione sana e attività fisica. Gli intervalli di riferimento sono in [Aumento di peso in gravidanza](/blog/aumento-di-peso-in-gravidanza-bmi-pregravidico).\n\nNovità della revisione del 2025 sono i problemi psicosociali. A ogni bilancio vanno fatti lo screening della depressione e dell'ansia, con i fattori di rischio e le domande di Whooley, la valutazione dell'esposizione alla violenza domestica o di genere, da condurre in un ambiente riservato e senza il partner, e la valutazione dei fattori sociali complessi. Sono dati che in cartella devono avere un posto, non solo una nota a margine.",
+      },
+      {
+        title: "Ecografie, datazione e screening",
+        body: "La terza parte della linea guida, del 4 marzo 2026, raccomanda due ecografie per tutte: fra 11+0 e 13+6 settimane e fra 19+0 e 21+0, ciascuna secondo un protocollo predefinito.\n\nLa prima serve anche a datare la gravidanza, con la lunghezza vertice-sacro (CRL) quando misura fino a 84 mm; la data presunta del parto stabilita con l'ecografia va riportata nella documentazione. Nelle gravidanze da procreazione medicalmente assistita la data presunta non si ricava dall'ecografia. Come si calcola e quando si ridata è in [Calcolo dell'età gestazionale](/blog/calcolo-eta-gestazionale-settimane-gravidanza).\n\nPer le trisomie 21, 18 e 13, dove le strutture sono disponibili il test del DNA fetale si offre da 10+0 settimane come screening primario; altrove si offre il test combinato, translucenza nucale con hCG e PAPP-A, fra 11+0 e 13+6. In entrambi i casi un'ecografia che definisca epoca, vitalità e numero di embrioni deve precedere il test, e la translucenza nucale misurata da sola, fuori da un percorso di screening, non va offerta.\n\nNel terzo trimestre l'ecografia per la crescita non è di routine: dopo le 24 settimane si misura la lunghezza fondo-sinfisi e la si riporta su un grafico, e l'ecografia si offre se la misura si discosta dall'atteso o è difficile da rilevare. Le misure della [biometria fetale](/blog/biometria-fetale-bpd-hc-ac-fl) restano il cuore del referto ecografico quando l'ecografia si fa.",
+      },
+      {
+        title: "La cartella ostetrica in Corioli",
+        body: "In [Corioli per ginecologia e ostetricia](/ginecologia) la visita ostetrica raccoglie la storia ostetrica con gravidanze, parti, aborti e interruzioni, il modo del concepimento e l'ultima mestruazione, da cui calcola settimane di gestazione e data presunta del parto. Nel primo trimestre data la gravidanza dalla CRL fino a 84 mm con la formula di Robinson, e aggiorna settimane, data presunta e percentili se lo scarto dalla datazione mestruale supera le soglie ACOG.\n\nCi sono il peso prima della gravidanza e al controllo con il BMI, la pressione arteriosa e la frequenza cardiaca, il fumo e l'acido folico; la biometria fetale con i percentili di Hadlock, il peso stimato con il grafico di crescita e la flussimetria ombelicale; le immagini dell'ecografia. Da ogni visita esce il referto in PDF da consegnare alla donna, e le gravidanze in corso si ritrovano in un elenco con l'epoca e la data presunta.\n\nQuello che non ha un campo dedicato, come la lunghezza fondo-sinfisi o le domande di Whooley, si registra nelle sezioni dell'anamnesi, che si rinominano e si aggiungono, o nei modelli di testo della visita.",
+      },
+    ],
+    faq: [
+      {
+        question: "Cosa deve contenere la cartella ostetrica?",
+        answer:
+          "Anamnesi familiare, personale e ostetrica; datazione della gravidanza; BMI al primo bilancio; a ogni bilancio pressione arteriosa, esame delle urine e valutazione di depressione, ansia, violenza domestica e fattori sociali; esami come l'emocromo alla prima visita e a 28 settimane; le ecografie e gli screening con il counselling offerto. Sono le raccomandazioni della linea guida ISS-SNLG Gravidanza fisiologica.",
+      },
+      {
+        question: "Quanti controlli si fanno in gravidanza?",
+        answer:
+          "La linea guida ISS-SNLG Gravidanza fisiologica, nella parte aggiornata nel 2025, raccomanda non meno di otto bilanci di salute, preferibilmente in presenza, che possono essere integrati da incontri a distanza.",
+      },
+      {
+        question: "Quando si fanno le ecografie in gravidanza?",
+        answer:
+          "La linea guida italiana del 2026 raccomanda di offrirle a tutte fra 11+0 e 13+6 settimane, quando si data la gravidanza con la CRL, e fra 19+0 e 21+0. Nel terzo trimestre l'ecografia per la crescita non è di routine: si fa con un'indicazione clinica, per esempio se la lunghezza fondo-sinfisi si discosta dall'atteso.",
+      },
+      {
+        question: "Bisogna pesare la donna a ogni controllo?",
+        answer:
+          "Nelle donne normopeso no: la misurazione routinaria del peso a ogni bilancio di salute non è raccomandata con BMI fra 18,5 e 24,9. Il BMI va invece misurato a tutte al primo bilancio, e la pressione arteriosa a ogni bilancio.",
+      },
+      {
+        question: "La cartella ostetrica va consegnata alla donna?",
+        answer:
+          "Sì: la linea guida raccomanda che la documentazione dell'intero percorso nascita sia affidata alla donna e che, se è raccolta in formato elettronico, le venga consegnata una copia integrale delle informazioni archiviate.",
+      },
+    ],
+    sources: [
+      {
+        title:
+          "Istituto Superiore di Sanità. Linea guida Gravidanza fisiologica, Parte 2. Sistema Nazionale Linee Guida, SNLG 1/2025 (revisione del 30 luglio 2026).",
+        url: "https://www.epicentro.iss.it/materno/pdf/SNLG%201_2025%20Gravidanza-fisiologica%20Parte-2.pdf",
+      },
+      {
+        title:
+          "Istituto Superiore di Sanità. Linea guida Gravidanza fisiologica, Parte 3. Sistema Nazionale Linee Guida, SNLG 1/2026.",
+        url: "https://www.epicentro.iss.it/materno/pdf/convegno-4-marzo-2026/SNLG_1_2026_Gravidanza-fisiologica%20Parte-3.pdf",
+      },
+      {
+        title:
+          "Istituto Superiore di Sanità, EpiCentro. Linee guida Gravidanza fisiologica: revisioni del 30 luglio 2026 alla prima e alla seconda parte.",
+        url: "https://www.epicentro.iss.it/materno/lg-gravidanza-fisiologica-parte-2",
+      },
+    ],
+  },
+  {
     slug: "quanto-costa-gestionale-studio-medico",
     title: "Quanto costa un gestionale per studio medico: le voci da confrontare",
+    seoTitle: "Quanto costa un gestionale per lo studio medico",
     description:
       "Canone, migrazione, formazione, backup e rinnovi: le voci che fanno il costo reale di un gestionale medico su tre anni e le domande da fare prima di firmare.",
     excerpt:
@@ -166,7 +279,7 @@ export const posts: BlogPost[] = [
     slug: "calcolo-superficie-corporea-mosteller-dubois",
     title: "Superficie corporea: formule di Mosteller e DuBois a confronto",
     description:
-      "Come si calcola la superficie corporea con Mosteller e DuBois, un esempio con i numeri, quanto differiscono nell'obesità e perché il numero dell'ecografo può non coincidere.",
+      "Come si calcola la superficie corporea con Mosteller e DuBois: esempio numerico, differenze nell'obesità e perché l'ecografo può dare un altro valore.",
     excerpt:
       "Due formule, due risultati leggermente diversi. Calcolo passo passo con Mosteller e DuBois, dove la differenza si vede e come riportare la formula nel referto.",
     date: "16 Novembre 2026",
@@ -248,6 +361,7 @@ export const posts: BlogPost[] = [
   {
     slug: "ldl-calcolato-friedewald-quando-non-fidarsi",
     title: "LDL calcolato con Friedewald: formula, limiti e quando serve il dosaggio diretto",
+    seoTitle: "LDL calcolato con Friedewald: formula e limiti",
     description:
       "LDL = colesterolo totale − HDL − trigliceridi/5: esempio, perché non vale con trigliceridi sopra 400 mg/dL, dove sottostima e cosa riportare accanto al non-HDL.",
     excerpt:
@@ -337,12 +451,15 @@ export const posts: BlogPost[] = [
   {
     slug: "aumento-di-peso-in-gravidanza-bmi-pregravidico",
     title: "Aumento di peso in gravidanza: quanto è giusto in base al BMI pregravidico",
+    seoTitle: "Aumento di peso in gravidanza in base al BMI pregravidico",
     description:
-      "Intervalli di aumento di peso in gravidanza per categoria di BMI secondo le raccomandazioni IOM 2009: kg totali, ritmo settimanale e come calcolare il BMI pregravidico.",
+      "Quanto peso prendere in gravidanza per categoria di BMI secondo l'IOM 2009: kg totali, ritmo settimanale e come calcolare il BMI pregravidico.",
     excerpt:
       "Il BMI prima della gravidanza decide quanto peso è atteso: da 12,5-18 kg nelle sottopeso a 5-9 kg nelle obese. Intervalli, ritmo per trimestre e come riportarli in cartella.",
     date: "16 Novembre 2026",
     isoDate: "2026-11-16",
+    updated: "30 Novembre 2026",
+    updatedIso: "2026-11-30",
     category: "Ostetricia",
     lead: "Quanto peso può prendere una donna in gravidanza non ha una risposta unica: dipende dal BMI prima del concepimento. Le raccomandazioni più usate sono quelle dell'Institute of Medicine del 2009, che indicano un intervallo di aumento totale per ciascuna categoria OMS e un ritmo settimanale per il secondo e il terzo trimestre. Qui trovi gli intervalli in tabella, un esempio di calcolo e come tenerne traccia in cartella.",
     keyPoints: [
@@ -351,6 +468,7 @@ export const posts: BlogPost[] = [
       "Nel secondo e terzo trimestre il ritmo atteso è di circa 0,42 kg a settimana nelle normopeso, 0,51 nelle sottopeso, 0,28 nelle sovrappeso e 0,22 nelle obese.",
       "Nel primo trimestre l'aumento atteso è modesto, in genere tra 0,5 e 2 kg complessivi.",
       "Sono intervalli per la gravidanza singola: in una gemellare gli intervalli sono diversi e vanno valutati caso per caso.",
+      "In Italia la linea guida ISS-SNLG Gravidanza fisiologica (2025) raccomanda di misurare il BMI a tutte al primo bilancio di salute e di non pesare a ogni bilancio le donne normopeso, con BMI fra 18,5 e 24,9.",
     ],
     sections: [
       {
@@ -383,12 +501,16 @@ export const posts: BlogPost[] = [
         },
       },
       {
+        title: "Cosa dice la linea guida italiana",
+        body: "In Italia il riferimento è la linea guida ISS-SNLG Gravidanza fisiologica, la cui seconda parte è stata aggiornata nel 2025. Raccomanda di misurare l'indice di massa corporea a tutte le donne al primo bilancio di salute (raccomandazione forte) e di non offrire la misurazione routinaria del peso a ogni bilancio alle donne normopeso, con BMI fra 18,5 e 24,9 (raccomandazione condizionata).\n\nLa motivazione è scritta nel documento: mancano prove su quali siano gli intervalli di aumento ottimali settimana per settimana, e il peso materno risente di feto, placenta, volume di sangue, tessuto mammario e liquido amniotico. A tutte raccomanda invece informazioni sui benefici di un'alimentazione sana e dell'attività fisica, con attenzione alla sensibilità del tema.\n\nIn pratica gli intervalli IOM restano un riferimento per il colloquio e per leggere il peso quando lo si misura; la raccomandazione sul peso a ogni bilancio riguarda le donne normopeso, mentre per sottopeso, sovrappeso e obesità la scelta resta clinica.",
+      },
+      {
         title: "Come usarli in ambulatorio",
-        body: "Gli intervalli servono a confrontare la curva reale con quella attesa, non a giudicare un singolo controllo. Per una donna normopeso, a 20 settimane il percorso atteso è di circa 4-5 kg: 0,5-2 kg nel primo trimestre più otto settimane a circa 0,42 kg. Chi è a 4 kg è nel suo percorso; chi ne ha già presi 9 merita un'attenzione diversa.\n\nUn dato isolato dice poco: il peso va letto in sequenza, a ogni visita, accanto a pressione arteriosa e crescita fetale. Un aumento improvviso, in poco tempo, soprattutto con edemi o pressione alta, ha un significato diverso da un aumento graduale.\n\nLa consulenza su alimentazione e attività fisica resta il punto centrale, e gli intervalli sono raccomandazioni, non obiettivi da raggiungere a ogni costo.",
+        body: "Gli intervalli servono a confrontare la curva reale con quella attesa, non a giudicare un singolo controllo. Per una donna normopeso, a 20 settimane il percorso atteso è di circa 4-5 kg: 0,5-2 kg nel primo trimestre più otto settimane a circa 0,42 kg. Chi è a 4 kg è nel suo percorso; chi ne ha già presi 9 merita un'attenzione diversa.\n\nUn dato isolato dice poco: quando si pesa, il peso va letto in sequenza, accanto a pressione arteriosa e crescita fetale. Un aumento improvviso, in poco tempo, soprattutto con edemi o pressione alta, ha un significato diverso da un aumento graduale.\n\nLa consulenza su alimentazione e attività fisica resta il punto centrale, e gli intervalli sono raccomandazioni, non obiettivi da raggiungere a ogni costo.",
       },
       {
         title: "Tenerne traccia in cartella con Corioli",
-        body: "Per vedere l'aumento servono due numeri a ogni visita: il peso pregravidico, che è fisso, e il peso attuale. In [Corioli per la ginecologia e ostetricia](/ginecologia) la visita ostetrica registra entrambi, calcola il BMI con le fasce OMS anche sul peso pregravidico e mostra l'aumento di peso in gravidanza, così la sequenza è davanti senza ricalcolarla a mano. Gli intervalli IOM restano un riferimento da applicare con il proprio giudizio: l'app non li usa per dare un giudizio.",
+        body: "Per vedere l'aumento servono due numeri: il peso pregravidico, che è fisso, e il peso al controllo. In [Corioli per la ginecologia e ostetricia](/ginecologia) la visita ostetrica registra entrambi, calcola il BMI con le fasce OMS anche sul peso pregravidico e mostra l'aumento di peso in gravidanza, così la sequenza è davanti senza ricalcolarla a mano. Gli intervalli IOM restano un riferimento da applicare con il proprio giudizio: l'app non li usa per dare un giudizio.",
       },
     ],
     faq: [
@@ -413,12 +535,22 @@ export const posts: BlogPost[] = [
           "No. Le raccomandazioni IOM 2009 danno intervalli provvisori diversi per le gravidanze gemellari, più alti per ciascuna categoria. Vanno valutati caso per caso.",
       },
       {
+        question: "Bisogna pesare la donna a ogni controllo in gravidanza?",
+        answer:
+          "Nelle donne normopeso no: la linea guida ISS-SNLG Gravidanza fisiologica (2025) raccomanda di non offrire la misurazione routinaria del peso a ogni bilancio di salute a chi ha un BMI fra 18,5 e 24,9, e di misurare il BMI a tutte al primo bilancio. A ogni bilancio raccomanda invece la misura della pressione arteriosa.",
+      },
+      {
         question: "Cosa fare se non si conosce il peso prima della gravidanza?",
         answer:
           "Si usa il peso più vicino al concepimento che la paziente ricorda o che è documentato, oppure quello misurato al primo controllo, tenendo presente che quest'ultimo include già parte dell'aumento. La stima va indicata come tale in cartella.",
       },
     ],
     sources: [
+      {
+        title:
+          "Istituto Superiore di Sanità. Linea guida Gravidanza fisiologica, Parte 2. Sistema Nazionale Linee Guida, SNLG 1/2025 (revisione del 30 luglio 2026).",
+        url: "https://www.epicentro.iss.it/materno/pdf/SNLG%201_2025%20Gravidanza-fisiologica%20Parte-2.pdf",
+      },
       {
         title:
           "Institute of Medicine and National Research Council. Weight Gain During Pregnancy: Reexamining the Guidelines. Rasmussen KM, Yaktine AL, eds. Washington, DC: The National Academies Press; 2009.",
@@ -438,7 +570,7 @@ export const posts: BlogPost[] = [
     slug: "homa-ir-come-si-calcola-e-si-interpreta",
     title: "HOMA-IR: come si calcola e come si interpreta",
     description:
-      "Formula di Matthews con glicemia in mg/dL e insulinemia, esempio numerico, perché vale solo a digiuno e perché le soglie di insulino-resistenza non sono universali.",
+      "Formula di Matthews con glicemia in mg/dL e insulinemia, esempio numerico, perché vale solo a digiuno e perché le soglie non sono universali.",
     excerpt:
       "Un prodotto diviso per 405, ma con regole d'uso che cambiano il risultato: prelievo a digiuno, unità di misura, metodo di dosaggio dell'insulina. Formula, esempio e come leggere il valore senza una soglia unica.",
     date: "16 Novembre 2026",
@@ -612,6 +744,8 @@ export const posts: BlogPost[] = [
       "Le quattro misure della biometria fetale, i piani di scansione con i criteri di qualità delle linee guida ISUOG 2019, come si passa dalla misura al percentile e gli errori che lo falsano.",
     date: "2 Novembre 2026",
     isoDate: "2026-11-02",
+    updated: "30 Novembre 2026",
+    updatedIso: "2026-11-30",
     category: "Ostetricia",
     lead: "La biometria fetale del secondo e terzo trimestre si basa su quattro misure, diametro biparietale (BPD), circonferenza cranica (HC), circonferenza addominale (AC) e lunghezza della diafisi del femore (FL), che le linee guida ISUOG indicano di misurare dalle 14 settimane in poi. Ognuna ha un piano di scansione preciso, e il percentile ha senso solo se la misura è presa con lo stesso metodo degli studi che hanno costruito le curve. Qui trovi i piani e i criteri di qualità, come si passa dalla misura al percentile, gli errori più comuni e cosa riportare nel referto.",
     keyPoints: [
@@ -625,6 +759,10 @@ export const posts: BlogPost[] = [
       {
         title: "Le quattro misure e quando si usano",
         body: "Prima delle 14 settimane le dimensioni del feto e l'età gestazionale si valutano con la lunghezza cranio-caudale. Dalle 14 settimane in poi le linee guida ISUOG 2019 indicano quattro misure: il diametro biparietale e la circonferenza cranica per la testa, la circonferenza addominale per l'addome e la lunghezza della diafisi del femore. In italiano si trovano anche come DBP, CC, CA e LF.\n\nLe quattro misure servono a due cose. Ciascuna, confrontata con le curve di riferimento, dice se quella parte del corpo è nella norma per l'epoca. Insieme alimentano le formule che stimano il peso fetale, come quelle di [Hadlock](/blog/stima-peso-fetale-hadlock-guida-pratica). La circonferenza addominale entra in quasi tutte le formule, ed è anche una misura che ISUOG segnala come difficile da prendere bene per ragioni tecniche.",
+      },
+      {
+        title: "Quando si fa: la linea guida italiana",
+        body: "In Italia la linea guida ISS-SNLG Gravidanza fisiologica, nella terza parte pubblicata il 4 marzo 2026, raccomanda di offrire a tutte le donne un'ecografia per le anomalie strutturali fra 11+0 e 13+6 settimane e un'altra fra 19+0 e 21+0 settimane, ciascuna secondo un protocollo predefinito. Per chi non ha fatto l'ecografia del primo trimestre, oltre le 13+6 settimane la gravidanza si data con la circonferenza cranica, da sola o con la lunghezza del femore.\n\nNel terzo trimestre l'ecografia per la crescita non dovrebbe essere offerta di routine nella gravidanza fisiologica. Dopo le 24 settimane la linea guida raccomanda di misurare la lunghezza fondo-sinfisi, a distanza di almeno due settimane fra una misura e l'altra e riportata su un grafico, e di offrire l'ecografia se la misura si discosta dai valori attesi o è difficile da rilevare. Le ecografie seriali restano quando c'è un'indicazione clinica.",
       },
       {
         title: "I piani di scansione e i criteri di qualità",
@@ -676,6 +814,11 @@ export const posts: BlogPost[] = [
       },
     ],
     sources: [
+      {
+        title:
+          "Istituto Superiore di Sanità. Linea guida Gravidanza fisiologica, Parte 3. Sistema Nazionale Linee Guida, SNLG 1/2026.",
+        url: "https://www.epicentro.iss.it/materno/pdf/convegno-4-marzo-2026/SNLG_1_2026_Gravidanza-fisiologica%20Parte-3.pdf",
+      },
       {
         title:
           "Salomon LJ, Alfirevic Z, Da Silva Costa F, et al. ISUOG Practice Guidelines: ultrasound assessment of fetal biometry and growth. Ultrasound Obstet Gynecol. 2019;53(6):715-723.",
@@ -799,6 +942,7 @@ export const posts: BlogPost[] = [
   {
     slug: "cambiare-gestionale-medico-migrazione-dati",
     title: "Cambiare gestionale medico senza perdere i dati: come si fa la migrazione",
+    seoTitle: "Cambiare gestionale medico senza perdere i dati",
     description:
       "Cosa chiedere al vecchio fornitore, quali dati passano bene e quali no, come verificare l'import e cosa dice il GDPR: la migrazione in 6 passaggi.",
     excerpt:
@@ -1419,6 +1563,7 @@ export const posts: BlogPost[] = [
   {
     slug: "calcium-score-cad-rads-tc-coronarica",
     title: "Calcium score e CAD-RADS 2.0: come si leggono nel referto della TC coronarica",
+    seoTitle: "Calcium score e CAD-RADS 2.0 nel referto della TC coronarica",
     description:
       "Punteggio di Agatston e fasce di calcificazione, limiti del calcium score zero, CAD-RADS 2.0 con burden di placca e modificatori, e cosa scrivere nel referto.",
     excerpt:
@@ -1517,6 +1662,7 @@ export const posts: BlogPost[] = [
   {
     slug: "egfr-ckd-epi-cockcroft-gault-doac",
     title: "eGFR con CKD-EPI 2021 o clearance di Cockcroft-Gault: quale usare in cardiologia",
+    seoTitle: "eGFR CKD-EPI o Cockcroft-Gault: quale usare per i DOAC",
     description:
       "CKD-EPI 2021 senza coefficiente etnico, stadi KDIGO e perché per la dose dei DOAC serve ancora la clearance di Cockcroft-Gault. Con esempi numerici.",
     excerpt:
@@ -2186,6 +2332,7 @@ export const posts: BlogPost[] = [
   {
     slug: "backup-studio-medico-regola-3-2-1",
     title: "Backup dello studio medico: la regola 3-2-1 applicata all'ambulatorio",
+    seoTitle: "Backup dello studio medico: la regola 3-2-1 in ambulatorio",
     description:
       "Con i dati clinici in locale il backup tocca al medico: la regola 3-2-1 applicata allo studio privato, cosa cifrare e perché un backup mai provato non basta.",
     excerpt:
@@ -2238,6 +2385,7 @@ export const posts: BlogPost[] = [
   {
     slug: "consenso-informato-digitale-studio-medico",
     title: "Consenso informato: cosa dice la legge 219/2017 e come gestirlo senza carta",
+    seoTitle: "Consenso informato: cosa dice la legge 219/2017",
     description:
       "La legge 219/2017 vuole il consenso informato documentato e inserito nella cartella clinica: come raccoglierlo e archiviarlo in digitale nello studio privato.",
     excerpt:
@@ -2310,6 +2458,7 @@ export const posts: BlogPost[] = [
   {
     slug: "fse-2-0-obbligo-studi-privati-cosa-fare",
     title: "FSE 2.0 obbligatorio per gli studi privati: cosa deve fare lo specialista",
+    seoTitle: "FSE 2.0 obbligatorio per gli studi privati: cosa fare",
     description:
       "Dal 31 marzo 2026 il Fascicolo Sanitario Elettronico 2.0 è obbligatorio anche per le strutture private: cosa cambia per lo specialista e da dove iniziare.",
     excerpt:
@@ -2626,10 +2775,16 @@ export const posts: BlogPost[] = [
       "Regola di Naegele, datazione ecografica e settimane+giorni: come si calcola l'età gestazionale senza errori e perché conviene farlo dentro la cartella clinica.",
     date: "16 Giugno 2026",
     isoDate: "2026-06-16",
-    updated: "2 Novembre 2026",
-    updatedIso: "2026-11-02",
+    updated: "30 Novembre 2026",
+    updatedIso: "2026-11-30",
     category: "Ostetricia",
     lead: "L'età gestazionale è il punto di partenza di ogni visita ostetrica: da essa dipendono la data presunta del parto, l'interpretazione della biometria fetale e il timing degli screening. Calcolarla in modo corretto e mantenerla coerente nel tempo è tanto importante quanto è facile sbagliarla con conti fatti a mano.",
+    keyPoints: [
+      "L'età gestazionale si conta in settimane compiute più giorni dal primo giorno dell'ultima mestruazione; con la regola di Naegele la data presunta del parto cade a 280 giorni.",
+      "La linea guida ISS-SNLG Gravidanza fisiologica del 2026 raccomanda di offrire a tutte un'ecografia del primo trimestre per stabilire età gestazionale e data presunta del parto, idealmente fra 11+0 e 13+6 settimane, con la CRL fino a 84 mm.",
+      "Oltre le 13+6 settimane, o con una CRL sopra 84 mm, si data con la circonferenza cranica, da sola o con la lunghezza del femore.",
+      "L'ACOG cambia la data presunta se l'ecografia si discosta dall'ultima mestruazione di più di 5 giorni prima delle 9 settimane o di più di 7 giorni fino a 13+6; nelle gravidanze da PMA si usa la data del transfer.",
+    ],
     sections: [
       {
         title: "Cos'è l'età gestazionale e perché è il riferimento di tutto",
@@ -2640,8 +2795,8 @@ export const posts: BlogPost[] = [
         body: "Il metodo classico per stimare la data presunta del parto (DPP) è la regola di Naegele: si prende il primo giorno dell'ultima mestruazione, si aggiungono 7 giorni, si sottraggono 3 mesi e si aggiunge un anno. Il risultato corrisponde a una gravidanza di circa 280 giorni (40 settimane) dall'ultima mestruazione.\n\nLa regola assume però un ciclo regolare di 28 giorni con ovulazione al quattordicesimo giorno. Quando il ciclo è più lungo, più corto o irregolare, la stima va corretta di conseguenza; lo stesso vale se la data dell'ultima mestruazione è incerta. Per questo la regola di Naegele è un buon punto di partenza, ma raramente l'ultima parola.",
       },
       {
-        title: "Datazione ecografica: quando prevale sull'ultima mestruazione",
-        body: "Nel primo trimestre la misura della lunghezza cranio-caudale (CRL) è il metodo più accurato per datare la gravidanza. Le principali linee guida raccomandano di rivedere la datazione basata sull'ultima mestruazione quando la stima ecografica se ne discosta oltre una certa soglia - indicativamente alcuni giorni nelle prime settimane, fino a circa una settimana verso la fine del primo trimestre.\n\nIn pratica: se l'ecografia precoce e l'ultima mestruazione concordano, si conferma la datazione mestruale; se divergono in modo significativo, si adotta la datazione ecografica. Stabilire la datazione una volta e mantenerla coerente per tutta la gravidanza evita ricalcoli contraddittori tra una visita e l'altra. Le soglie esatte vanno sempre verificate sulle linee guida di riferimento e sul giudizio clinico.",
+        title: "Datazione ecografica: cosa dicono ISS e ACOG",
+        body: "Nel primo trimestre la misura della lunghezza vertice-sacro (CRL) è il metodo più accurato per datare la gravidanza, più dell'ultima mestruazione che molte donne non ricordano con precisione. In Italia la linea guida ISS-SNLG Gravidanza fisiologica, nella parte aggiornata il 4 marzo 2026, raccomanda di offrire a tutte un'ecografia del primo trimestre per stabilire età gestazionale e data presunta del parto: preferibilmente dopo le 10 settimane, idealmente fra 11+0 e 13+6, con la CRL quando misura fino a 84 mm. Oltre le 13+6 settimane, o con una CRL sopra 84 mm, si data con la circonferenza cranica, da sola o con la lunghezza del femore. La data presunta stabilita con l'ecografia va riportata nella documentazione della gravidanza.\n\nQuanto scarto giustifica la ridatazione? L'ACOG (Committee Opinion 700) cambia la data presunta del parto se prima delle 9+0 settimane l'ecografia si discosta di più di 5 giorni dall'ultima mestruazione, e se fino a 13+6 se ne discosta di più di 7 giorni. Nelle gravidanze da procreazione medicalmente assistita la data presunta non si ricava dall'ecografia ma dalla data del transfer e dall'età dell'embrione. Una volta stabilita, la datazione resta quella per tutta la gravidanza: ridatare a ogni ecografia produce ricalcoli contraddittori.",
       },
       {
         title: "Settimane + giorni: l'errore più comune nei referti",
@@ -2649,7 +2804,7 @@ export const posts: BlogPost[] = [
       },
       {
         title: "Perché calcolare l'età gestazionale dentro il gestionale",
-        body: "Avere la datazione integrata nella cartella clinica elimina i passaggi manuali: l'età gestazionale si aggiorna automaticamente a ogni visita a partire dalla datazione stabilita, resta coerente con la data presunta del parto e si collega direttamente alla biometria e ai percentili. Il referto eredita lo stesso valore, senza ricopiature.\n\n[Corioli per ginecologia e ostetricia](/ginecologia) include i calcolatori ostetrici - età gestazionale e data presunta del parto dall'ultima mestruazione, stima del peso fetale secondo Hadlock, percentili e curve di crescita - direttamente nel flusso della visita. Il medico inserisce i dati una volta sola e li ritrova coerenti in cartella e nel referto PDF, riducendo gli errori di trascrizione e il tempo speso a fare conti tra app diverse.",
+        body: "Avere la datazione integrata nella cartella clinica elimina i passaggi manuali: l'età gestazionale si aggiorna automaticamente a ogni visita a partire dalla datazione stabilita, resta coerente con la data presunta del parto e si collega direttamente alla biometria e ai percentili. Il referto eredita lo stesso valore, senza ricopiature.\n\n[Corioli per ginecologia e ostetricia](/ginecologia) include i calcolatori ostetrici direttamente nel flusso della visita: età gestazionale e data presunta del parto dall'ultima mestruazione, datazione dalla CRL fino a 84 mm con la formula di Robinson, stima del peso fetale secondo Hadlock, percentili e curve di crescita. Se la CRL si discosta dalla datazione mestruale oltre le soglie ACOG, 5 giorni prima delle 9 settimane e 7 giorni dopo, l'app aggiorna settimane, data presunta del parto e percentili della biometria; sotto soglia lascia la datazione com'è e lo segnala. Il medico inserisce i dati una volta sola e li ritrova coerenti in cartella e nel referto PDF, riducendo gli errori di trascrizione e il tempo speso a fare conti tra app diverse.",
       },
     ],
     faq: [
@@ -2668,12 +2823,29 @@ export const posts: BlogPost[] = [
         question:
           "Quando la datazione ecografica sostituisce l'ultima mestruazione?",
         answer:
-          "Nel primo trimestre la misura della lunghezza cranio-caudale (CRL) è il metodo più accurato. Le linee guida raccomandano di adottare la datazione ecografica quando questa si discosta dalla datazione mestruale oltre una certa soglia (indicativamente da alcuni giorni a circa una settimana, a seconda dell'epoca). Le soglie precise vanno verificate sulle linee guida di riferimento e integrate con il giudizio clinico.",
+          "Nel primo trimestre la lunghezza vertice-sacro (CRL) è il metodo più accurato, e la linea guida ISS-SNLG del 2026 raccomanda di offrire a tutte un'ecografia del primo trimestre per stabilire età gestazionale e data presunta del parto, idealmente fra 11+0 e 13+6 settimane. L'ACOG cambia la data presunta se lo scarto dall'ultima mestruazione supera 5 giorni prima delle 9 settimane o 7 giorni fino a 13+6.",
       },
       {
         question: "Corioli calcola l'età gestazionale automaticamente?",
         answer:
-          "Sì, dall'ultima mestruazione. Nella visita ostetrica Corioli calcola le settimane di gestazione alla data di ogni visita e la data presunta del parto a 280 giorni, e le usa per biometria fetale e percentili. Il valore viene riportato anche nel referto PDF senza ricopiature manuali, riducendo il rischio di errori.",
+          "Sì. Nella visita ostetrica Corioli calcola le settimane di gestazione alla data di ogni visita e la data presunta del parto a 280 giorni dall'ultima mestruazione, e nel primo trimestre data la gravidanza dalla CRL fino a 84 mm con la formula di Robinson, aggiornando settimane e data presunta se lo scarto supera le soglie ACOG. Il valore finisce nel referto PDF senza ricopiature.",
+      },
+    ],
+    sources: [
+      {
+        title:
+          "Istituto Superiore di Sanità. Linea guida Gravidanza fisiologica, Parte 3. Sistema Nazionale Linee Guida, SNLG 1/2026.",
+        url: "https://www.epicentro.iss.it/materno/pdf/convegno-4-marzo-2026/SNLG_1_2026_Gravidanza-fisiologica%20Parte-3.pdf",
+      },
+      {
+        title:
+          "American College of Obstetricians and Gynecologists. Committee Opinion No 700: Methods for Estimating the Due Date. Obstet Gynecol. 2017;129(5):e150-e154.",
+        url: "https://doi.org/10.1097/AOG.0000000000002046",
+      },
+      {
+        title:
+          "Robinson HP, Fleming JE. A critical evaluation of sonar \"crown-rump length\" measurements. Br J Obstet Gynaecol. 1975;82(9):702-710.",
+        url: "https://doi.org/10.1111/j.1471-0528.1975.tb00710.x",
       },
     ],
   },
@@ -2686,8 +2858,8 @@ export const posts: BlogPost[] = [
       "Funzionalità cliniche, calcolatori ostetrici, cartella ostetrica elettronica e GDPR: tutto quello che serve davvero a un ginecologo in ambulatorio.",
     date: "5 Febbraio 2025",
     isoDate: "2025-02-05",
-    updated: "2 Novembre 2026",
-    updatedIso: "2026-11-02",
+    updated: "30 Novembre 2026",
+    updatedIso: "2026-11-30",
     category: "Ginecologia",
     lead: "Un gestionale per ginecologi deve saper fare quello che serve in visita: cartella ostetrica, età gestazionale, biometria e peso fetale con le formule di riferimento, flussimetria e referti PDF, senza app esterne né ricopiature in Word. Un software generico gestisce agenda e fatture, ma non il flusso clinico della visita ostetrica e ginecologica. Qui trovi le funzioni da pretendere, come si confrontano i principali software in Italia e quanto costano davvero.",
     keyPoints: [
@@ -2717,7 +2889,7 @@ export const posts: BlogPost[] = [
       {
         title: "Confronto tra i principali software ginecologici in Italia",
         variant: "comparison-table",
-        body: "Scegliere un gestionale per ginecologi significa confrontare soluzioni molto diverse tra loro: alcune nascono per la gestione amministrativa dello studio e aggiungono moduli clinici in un secondo momento, altre sono verticali e pensate fin dall'inizio per la visita ostetrica e ginecologica. In Italia, tra i nomi più citati in ambulatorio troviamo Corioli, ArzaMed, Gynobase e WindDoctor. Nessuno di questi software è 'migliore in assoluto': la scelta dipende da quanto peso dai agli strumenti clinici nativi rispetto alla fatturazione elettronica, al numero di utenti e al budget mensile dello studio.\n\nArzaMed è una soluzione cloud consolidata, molto orientata alla gestione complessiva di studi e poliambulatori: agenda, fatturazione sanitaria, integrazione con il Sistema Tessera Sanitaria e cartella clinica ginecologica personalizzabile. È una scelta solida per chi gestisce team numerosi, ma il canone parte da 99€ al mese per due utenti — un investimento significativo per il libero professionista che lavora da solo.\n\nGynobase è storico nel panorama italiano: offre gestione di anagrafiche, visite ginecologiche e visite in gravidanza, con la possibilità di usare una versione desktop offline (Gynobase Portable) quando la connessione non è disponibile. L'interfaccia è essenziale e funzionale, ma i calcolatori fetali avanzati e l'esperienza utente moderna non sono il suo punto di forza principale.\n\nWindDoctor propone un gestionale cloud accessibile, con piani a partire da 10€ al mese e una prova gratuita limitata. Copre appuntamenti, cartelle cliniche digitali e fatturazione, ma resta un software generalista: per la biometria fetale, i percentili Hadlock e una cartella ostetrica strutturata il medico dovrà spesso integrare strumenti esterni.\n\nCorioli si colloca come alternativa verticale: nato per ginecologia e ostetricia, integra cartella ostetrica elettronica, calcolatori fetali (Hadlock, biometria, percentili, età gestazionale), referti PDF e documenti della paziente in un unico flusso clinico. Costa 30€ al mese, tutto incluso, con prova gratuita di 30 giorni — un posizionamento pensato per lo specialista privato che vuole strumenti clinici professionali senza il costo di un gestionale enterprise.\n\nLa tabella seguente riassume le differenze principali. I prezzi indicativi sono quelli pubblicati sui siti ufficiali e consultati ad agosto 2026, e possono variare in base a moduli aggiuntivi, numero di utenti e promozioni in corso.",
+        body: "Scegliere un gestionale per ginecologi significa confrontare soluzioni molto diverse tra loro: alcune nascono per la gestione amministrativa dello studio e aggiungono moduli clinici in un secondo momento, altre sono verticali e pensate fin dall'inizio per la visita ostetrica e ginecologica. Fra le soluzioni che un ginecologo trova cercando un gestionale ci sono Corioli, ArzaMed, Gynobase e WindDoctor. Nessuno di questi software è 'migliore in assoluto': la scelta dipende da quanto peso dai agli strumenti clinici nativi rispetto alla fatturazione elettronica, al numero di utenti e al budget mensile dello studio.\n\nArzaMed è una soluzione cloud consolidata, molto orientata alla gestione complessiva di studi e poliambulatori: agenda, fatturazione sanitaria, integrazione con il Sistema Tessera Sanitaria e cartella clinica ginecologica personalizzabile. È una scelta solida per chi gestisce team numerosi, ma il canone parte da 99€ al mese per due utenti — un investimento significativo per il libero professionista che lavora da solo.\n\nGynobase è un servizio web pensato per ginecologia e ostetricia: anagrafiche, visite ginecologiche e in gravidanza, esami come Pap-test e colposcopia, richiami, stampe e appuntamenti, con una versione Portable. Costa 129€ l'anno IVA inclusa, con il primo mese gratuito. Il sito non cita calcolatori fetali come i percentili della biometria o la stima del peso con Hadlock.\n\nWindDoctor è un gestionale cloud per la parte fiscale e amministrativa dello studio: fatture elettroniche, invio delle spese al Sistema Tessera Sanitaria e appuntamenti, da 10€ al mese, con una versione gratuita fino a 12 documenti l'anno. Il sito non cita una cartella clinica: per visite, biometria e referti va affiancato a un altro strumento.\n\nCorioli si colloca come alternativa verticale: nato per ginecologia e ostetricia, integra cartella ostetrica elettronica, calcolatori fetali (Hadlock, biometria, percentili, età gestazionale), referti PDF e documenti della paziente in un unico flusso clinico. Costa 30€ al mese, tutto incluso, con prova gratuita di 30 giorni — un posizionamento pensato per lo specialista privato che vuole strumenti clinici professionali senza il costo di un gestionale enterprise.\n\nLa tabella seguente riassume le differenze principali. Prezzi e funzioni sono quelli pubblicati sui siti ufficiali e consultati il 30 novembre 2026: possono cambiare con il numero di utenti, i moduli aggiuntivi e le promozioni in corso.",
       },
       {
         title: "Quanto costa un gestionale per ginecologi?",
@@ -2910,33 +3082,122 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "migliori-software-gestionali-medici-italia",
-    title: "Migliori software gestionali per medici in Italia (2026)",
+    title: "Migliori software gestionali per medici in Italia: confronto 2026",
+    seoTitle: "Migliori gestionali medici in Italia: confronto 2026",
     description:
-      "I migliori software gestionali per medici in Italia nel 2026: cosa valutare, differenze tra soluzioni generiche e verticali e perché la specializzazione conta.",
+      "Sei gestionali per medici a confronto con i dati dei siti ufficiali: dove stanno i dati, cosa coprono, prezzi e prova. Cardiologia, ginecologia e fisco.",
     excerpt:
-      "Cosa distingue un gestionale generico da uno verticale, cosa valutare prima di scegliere e come orientarsi tra cloud e dati salvati in locale.",
+      "Sei gestionali messi a confronto con i dati pubblicati dai produttori: per la cardiologia, per la ginecologia e per la parte fiscale dello studio. E cosa guardare prima di scegliere.",
     date: "10 Gennaio 2025",
     isoDate: "2025-01-10",
-    updated: "20 Agosto 2026",
-    updatedIso: "2026-08-20",
+    updated: "30 Novembre 2026",
+    updatedIso: "2026-11-30",
     category: "Confronto",
-    lead: "Scegliere il gestionale medico giusto non è facile: l'offerta è ampia, i prezzi variano molto e i dettagli che contano davvero emergono solo durante l'uso clinico quotidiano. Questa guida ti aiuta a orientarti.",
+    lead: "Non esiste un gestionale migliore in assoluto: esistono gestionali fatti per cose diverse. Alcuni gestiscono fatture e appuntamenti, altri la cartella clinica di una specialità, altri tutto lo studio in cloud. Qui ne confrontiamo sei con i dati pubblicati sui loro siti ufficiali, consultati il 30 novembre 2026: dove stanno i dati, cosa coprono, quanto costano e come si provano.",
+    keyPoints: [
+      "I gestionali per medici si dividono in tre famiglie: fiscali e amministrativi (fatture, Sistema TS, appuntamenti), piattaforme cloud per tutto lo studio e software clinici di una specialità.",
+      "Per la cardiologia: Cuorum di GEA soluzioni si installa nello studio con prezzo su preventivo; Cardio Manager è web e costa da 1.990 € l'anno più IVA e 499 € di attivazione; ArzaMed è in cloud da 99 € al mese fino a 2 utenti; Corioli Cardiologia costa 30 € al mese con i dati sul computer dello studio.",
+      "Per la ginecologia: Gynobase è un servizio web da 129 € l'anno IVA inclusa; ArzaMed ha una cartella personalizzabile per specialità; WindDoctor, da 10 € al mese, copre fatture, Sistema TS e appuntamenti ma non cita una cartella clinica; Corioli ha cartella ostetrica e calcoli fetali a 30 € al mese.",
+      "Prima di scegliere conta dove stanno i dati: in cloud il fornitore diventa responsabile del trattamento e serve un contratto secondo l'art. 28 del GDPR; in locale backup e sicurezza sono compito dello studio.",
+      "Il confronto si fa sul costo di tre anni e con una prova sui pazienti veri, non sul canone del primo mese.",
+    ],
     sections: [
       {
-        title: "Gestionali generici vs software medici verticali",
-        body: "La maggior parte dei software sul mercato nasce per la gestione amministrativa: agenda, fatturazione, anagrafica. Funzionano bene per uno studio commerciale, ma faticano quando il medico ha bisogno di strutturare anamnesi cliniche, inserire calcolatori specialistici o recuperare rapidamente lo storico di una paziente in gravidanza. I software verticali, costruiti per una singola specializzazione, eliminano questa frizione alla radice.",
+        title: "Tre famiglie di gestionali",
+        body: "Gestionali fiscali e amministrativi: fatture elettroniche, invio delle spese al Sistema Tessera Sanitaria, appuntamenti. WindDoctor è un esempio: da 10 € al mese, con una versione gratuita fino a 12 documenti l'anno. Non sostituiscono la cartella clinica.\n\nPiattaforme cloud per tutto lo studio: agenda, prenotazioni online, cartella clinica personalizzabile, fatturazione, consensi. ArzaMed ne è un esempio, con lo stesso prodotto per molte specialità; Cardio Manager fa lo stesso per cardiologia e medicina dello sport.\n\nSoftware clinici di una specialità: la visita, gli esami strumentali e il referto di una disciplina. Cuorum per la cardiologia, Gynobase per la ginecologia e l'ostetricia, Corioli con un'applicazione per ginecologia e ostetricia e una per la cardiologia.\n\nMolti studi ne usano due, uno clinico e uno per fatture e agenda. È una scelta legittima, purché la si faccia sapendolo dall'inizio.",
       },
       {
-        title: "Cosa valutare prima di scegliere",
-        body: "I criteri fondamentali sono: adattabilità al tuo flusso clinico, presenza di strumenti nativi per la tua specializzazione, sicurezza dei dati sanitari conforme al GDPR, qualità del supporto, presenza di backup automatici e costo reale mensile (inclusi i moduli extra). Un gestionale apparentemente economico può diventare costoso se richiede molti add-on.",
+        title: "Gestionali per cardiologi a confronto",
+        body: "Quattro prodotti che si presentano per l'ambulatorio di cardiologia, con le informazioni pubblicate dai produttori. Quando un sito non dice qualcosa, la tabella non lo deduce.",
+        table: {
+          caption: "Gestionali per la cardiologia: dati dei siti ufficiali, consultati il 30 novembre 2026",
+          columns: ["Software", "Dove stanno i dati", "Cosa copre", "Prezzo pubblicato", "Prova"],
+          rows: [
+            ["Corioli Cardiologia", "Sul computer dello studio (Windows; Mac con installazione assistita)", "Visita cardiologica, ECG, ecocardiogramma, TC coronarica, Holter, indici calcolati, referti in PDF", "30 €/mese, tutto incluso", "30 giorni, senza carta di credito"],
+            ["Cuorum (GEA soluzioni)", "Installato nello studio, anche in rete fra più postazioni; versione per tablet", "Anamnesi, esame obiettivo, esami con misure e commenti automatici, rischio cardiovascolare, lettura della tessera sanitaria", "Su preventivo", "Dimostrazione su richiesta, video tutorial"],
+            ["Cardio Manager", "Web, su server in Italia", "Cardiologia e medicina dello sport, agenda e prenotazioni, firme FEA e FEQ, ricetta dematerializzata SSN, FSE 2.0, flussi verso il Sistema TS", "Da 1.990 €/anno + IVA, più 499 € di attivazione", "Demo su richiesta"],
+            ["ArzaMed", "Cloud", "Agenda multi-sede, prenotazioni online, cartella personalizzabile per specialità, referti, fatture con invio a Sistema TS e SDI, consensi con OTP", "99 €/mese fino a 2 utenti", "Demo gratuita su richiesta"],
+          ],
+        },
       },
       {
-        title: "Perché Corioli nasce diverso",
-        body: "[Corioli](/ginecologia) è stato costruito osservando direttamente il lavoro di ginecologi e ostetrici in ambulatorio, non partendo da un modello amministrativo da adattare alla clinica. Il risultato è un software in cui l'anamnesi è strutturata per la specializzazione, i calcolatori (età gestazionale, Hadlock, percentili, BMI) sono integrati nella visita e i referti escono in PDF pronti senza lavoro extra.",
+        title: "Cosa cambia fra i gestionali per cardiologi",
+        body: "Cardio Manager e ArzaMed coprono anche la parte amministrativa, e Cardio Manager dichiara i flussi verso il Servizio sanitario: ricetta dematerializzata per le prestazioni in convenzione e invio dei referti al Fascicolo sanitario elettronico. Servono a chi lavora anche con il SSN o firma certificati di medicina sportiva.\n\nCuorum e Corioli Cardiologia si concentrano sulla visita e sugli esami, con i dati che restano nello studio. Per chi fa visite private, il confronto da fare è su come si scrive il referto: misure strutturate per ogni esame, frasi ricorrenti già pronte, indici calcolati con la formula dichiarata. Le domande da fare a ogni fornitore sono in [Gestionale per cardiologi: cosa deve saper fare davvero](/blog/gestionale-per-cardiologi-cosa-cercare).",
       },
       {
-        title: "Cloud o dati in locale?",
-        body: "Il cloud offre accesso da più dispositivi e backup gestiti dal fornitore, ma comporta che i dati dei pazienti risiedano su server di terzi: servono un DPA, garanzie sui trasferimenti e fiducia nella sicurezza del provider. L'archiviazione locale segue la logica opposta: i dati restano fisicamente nello studio, il medico ne è l'unico titolare e nessun soggetto esterno vi accede. Per uno specialista privato attento alla riservatezza, quest'ultima è la forma più radicale di minimizzazione — a fronte della responsabilità di curare backup e sicurezza del proprio computer.",
+        title: "Gestionali per ginecologi a confronto",
+        body: "Per la ginecologia e l'ostetricia la differenza sta nella visita in gravidanza: biometria fetale con i percentili, stima del peso, curve di crescita, flussimetria. Il confronto completo, con i criteri clinici, è in [Gestionale per ginecologi: cosa cercare](/blog/gestionale-per-ginecologi-cosa-cercare).",
+        table: {
+          caption: "Gestionali per la ginecologia: dati dei siti ufficiali, consultati il 30 novembre 2026",
+          columns: ["Software", "Dove stanno i dati", "Cosa copre", "Prezzo pubblicato", "Prova"],
+          rows: [
+            ["Corioli", "Sul computer dello studio (Windows; Mac con installazione assistita)", "Visite ginecologica, ginecologica pediatrica e ostetrica; biometria e peso fetale con Hadlock; flussimetria ombelicale; referti in PDF", "30 €/mese, tutto incluso", "30 giorni, senza carta di credito"],
+            ["Gynobase", "Web, con versione Portable", "Visite ginecologiche e in gravidanza, esami come Pap-test e colposcopia, richiami, stampe, appuntamenti", "129 €/anno IVA inclusa", "Primo mese gratuito e demo online"],
+            ["ArzaMed", "Cloud", "Cartella personalizzabile per specialità, agenda, prenotazioni online, fatture con invio al Sistema TS, consensi con OTP", "99 €/mese fino a 2 utenti", "Demo gratuita su richiesta"],
+            ["WindDoctor", "Cloud", "Fatture elettroniche, invio al Sistema TS, appuntamenti; il sito non cita una cartella clinica", "Da 10 €/mese", "Gratis fino a 12 documenti/anno"],
+          ],
+        },
+      },
+      {
+        title: "Cosa guardare prima di scegliere",
+        body: "Dove stanno i dati. In cloud i dati dei pazienti stanno sui server del fornitore, che diventa responsabile del trattamento: serve un contratto secondo l'art. 28 del GDPR. In locale restano nello studio, e le copie di sicurezza e la protezione del computer sono compito tuo. Pro e contro sono in [Gestionale medico locale o in cloud](/blog/gestionale-medico-locale-o-cloud).\n\nCosa ti serve davvero. La visita della tua specialità, l'agenda, le fatture e il Sistema TS, la ricetta dematerializzata: nessun prodotto delle tabelle fa tutto allo stesso prezzo. Scrivi l'elenco prima di chiedere i preventivi.\n\nIl costo su tre anni. Attivazione, migrazione dei dati, utenti in più e assistenza cambiano il conto più del canone: le voci sono in [Quanto costa un gestionale per studio medico](/blog/quanto-costa-gestionale-studio-medico).\n\nCome escono i dati se un giorno cambi. Chiedi in che formato si esportano e quanto costa farlo: è la domanda che nessuno fa al momento della firma. Ne parliamo in [Cambiare gestionale medico senza perdere i dati](/blog/cambiare-gestionale-medico-migrazione-dati).\n\nUna prova con pazienti veri. Una demo guidata mostra il software; un periodo d'uso mostra il tuo lavoro dentro il software.",
+      },
+      {
+        title: "Dove si colloca Corioli",
+        body: "Corioli è un software clinico di specialità: due applicazioni, [ginecologia e ostetricia](/ginecologia) e [cardiologia](/cardiologia), con i dati salvati sul computer dello studio. Costa 30 € al mese con tutto incluso e si prova per 30 giorni senza carta di credito ([prezzi](/prezzi)).\n\nNon ha agenda né fatturazione: chi le vuole nello stesso programma deve affiancarne un altro, oppure scegliere una piattaforma come quelle delle tabelle. Se arrivi da un altro gestionale o da Word ed Excel, pazienti e appuntamenti si importano da CSV e lo storico si migra su preventivo ([richiedi il preventivo](/contatti?richiesta=migrazione)).",
+      },
+    ],
+    faq: [
+      {
+        question: "Qual è il miglior gestionale per un medico specialista?",
+        answer:
+          "Dipende da cosa deve fare. Per la visita di una specialità serve un software clinico di quella disciplina; per fatture, Sistema TS e appuntamenti basta un gestionale amministrativo; per uno studio con più medici e prenotazioni online servono piattaforme come ArzaMed o, in cardiologia, Cardio Manager. Molti studi ne usano due.",
+      },
+      {
+        question: "Quanto costa un gestionale per medici?",
+        answer:
+          "Dai prezzi pubblicati al 30 novembre 2026: WindDoctor da 10 € al mese, Gynobase 129 € l'anno IVA inclusa, Corioli 30 € al mese, ArzaMed da 99 € al mese fino a 2 utenti, Cardio Manager da 1.990 € l'anno più IVA e 499 € di attivazione. Cuorum è su preventivo. Il confronto va fatto sul totale di tre anni.",
+      },
+      {
+        question: "Meglio un gestionale in cloud o con i dati in locale?",
+        answer:
+          "In cloud ci si collega da qualsiasi postazione e le copie di sicurezza le fa il fornitore, che però diventa responsabile del trattamento dei dati dei pazienti e firma un contratto secondo l'art. 28 del GDPR. In locale i dati restano nello studio, con backup e sicurezza a carico del medico.",
+      },
+      {
+        question: "Quale gestionale per cardiologi gestisce ricetta dematerializzata e FSE?",
+        answer:
+          "Fra quelli confrontati, Cardio Manager dichiara la ricetta dematerializzata per le prescrizioni specialistiche in convenzione con il SSN e l'invio dei referti al Fascicolo sanitario elettronico 2.0. Corioli Cardiologia non invia dati al Servizio sanitario: produce referti, ricette e certificati in PDF.",
+      },
+      {
+        question: "Si può provare un gestionale medico prima di comprarlo?",
+        answer:
+          "Sì, in forme diverse: demo su richiesta per ArzaMed, Cuorum e Cardio Manager, primo mese gratuito per Gynobase, versione gratuita fino a 12 documenti l'anno per WindDoctor, 30 giorni di prova completa senza carta di credito per Corioli.",
+      },
+    ],
+    sources: [
+      {
+        title: "ArzaMed, Prezzi del gestionale medico (consultato il 30 novembre 2026).",
+        url: "https://www.software-medico.it/prezzi-gestionale-medico/",
+      },
+      {
+        title: "GEA soluzioni, Cuorum: cartella clinica informatizzata per cardiologia (consultato il 30 novembre 2026).",
+        url: "https://www.geasoluzioni.it/prodotti/cartella-clinica-informatizzata-per-cardiologia.html",
+      },
+      {
+        title: "Cardio Manager, gestionale di cardiologia e medicina dello sport: funzionalità e prezzi (consultato il 30 novembre 2026).",
+        url: "https://www.cardiomanager.it/",
+      },
+      {
+        title: "Gynobase, Prezzi del servizio (consultato il 30 novembre 2026).",
+        url: "https://www.gynobase.it/index.php?plp=1",
+      },
+      {
+        title: "WindDoctor, Versioni e prezzi (consultato il 30 novembre 2026).",
+        url: "https://www.winddoctor.it/versioni/",
+      },
+      {
+        title: "Regolamento (UE) 2016/679 (GDPR), art. 28: responsabile del trattamento.",
+        url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
       },
     ],
   },
@@ -3099,7 +3360,7 @@ export const categoryMeta: Record<
   Ostetricia: {
     title: "Ostetricia: calcoli e refertazione in ambulatorio",
     description:
-      "Età gestazionale, datazione della gravidanza, biometria e stima del peso fetale con Hadlock: guide pratiche per la visita ostetrica e per una refertazione coerente.",
+      "Età gestazionale, biometria fetale e stima del peso con Hadlock: guide pratiche per la visita ostetrica e per una refertazione coerente.",
     intro:
       "Guide pratiche sui calcoli che accompagnano la visita ostetrica, con attenzione ai margini di errore e agli errori di trascrizione che si annidano tra ecografo e referto.",
   },
@@ -3113,7 +3374,7 @@ export const categoryMeta: Record<
   Cardiologia: {
     title: "Cardiologia: refertazione e software per l'ambulatorio",
     description:
-      "Refertazione di ECG, ecocardiogramma e TC coronarica, indici calcolati, funzione renale e scelta del gestionale: guide per chi lavora in un ambulatorio cardiologico.",
+      "Referti di ECG, ecocardiogramma e TC coronarica, indici calcolati, funzione renale e scelta del gestionale: guide per l'ambulatorio cardiologico.",
     intro:
       "Come si tiene insieme un referto cardiologico rapido e dei dati che restino confrontabili nel tempo, senza affidarsi a calcolatori sparsi e a documenti di testo.",
   },
@@ -3127,7 +3388,7 @@ export const categoryMeta: Record<
   "Gestione Studio": {
     title: "Gestione dello studio medico",
     description:
-      "Digitalizzazione dell'ambulatorio, sostituzione di Word ed Excel, backup e organizzazione dell'archivio clinico: come far funzionare meglio uno studio specialistico.",
+      "Digitalizzare l'ambulatorio, sostituire Word ed Excel, backup e archivio clinico: come far funzionare meglio uno studio specialistico.",
     intro:
       "Organizzazione, archivio e strumenti: gli aspetti pratici che decidono quanto tempo lo studio passa sull'amministrazione invece che sulla clinica.",
   },

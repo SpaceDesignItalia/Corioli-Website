@@ -194,3 +194,277 @@ in `cardioCalcs.ts`), `aumento-di-peso-in-gravidanza-bmi-pregravidico`
 (Ostetricia; intervalli IOM 2009). **Da fare:** aprire i DOI delle fonti (scritti
 a memoria) e controllare la tabella IOM sul testo; poi `node seo/indexnow.mjs`
 dopo la pubblicazione.
+
+## 30/11/2026
+
+**Problema segnalato da Pablo.** Meno lead nelle ultime settimane. Poi uno
+screenshot di Google per "gestionale medico cardiologico": 1° Cuorum (GEA
+soluzioni), 2° ArzaMed con la sua pagina `/cardiologia/`, 3° la nostra **home**
+(non `/cardiologia`), 4° un confronto di Appuntoo ("I 6 migliori software per
+cardiologi"). Nella risposta IA di Google le fonti a destra sono Cardio Manager
+e Cuorum.
+
+**Percorso dei lead, controllato sul sito online:**
+- `/api/contact` risponde (400 se mancano i campi). L'invio vero via SMTP non
+  l'ho provato perché manda un'email a info@corioli.it: va fatto a mano. La
+  casella Gmail collegata a Claude non riceve quelle email, quindi i lead non
+  li ho potuti contare.
+- Schede Store: entrambe pubblicate (aggiornate il 29-30/11), 0 recensioni.
+  Ginecologia ancora intitolata solo "Corioli", con il sito verso la home;
+  Cardiologia verso `https://www.corioli.it/`. Nessun cambio dal 9/10.
+- Demo online (`/login`, "Prova Corioli", pubblicata il 7/11): nessun link dal
+  sito. Si raggiunge solo conoscendo l'indirizzo.
+- Video in cima a `/ginecologia` e `/cardiologia` (dal 3-4/11): da telefono
+  (375×812) il pulsante della prova sta al bordo inferiore del primo schermo,
+  sotto titolo e video. LCP 0,45 s e CLS 0 misurati senza rallentamento;
+  PageSpeed Insights non misurato (quota dell'API esaurita).
+- Ancora nessuna conversione inviata a Google Ads (vedi 21/10).
+
+**Confronto con ArzaMed (software-medico.it), letto il 30/11:**
+- Titoli con la parola chiave in testa: "Software Cardiologia: programma studio
+  cardiologico cloud ArzaMed", "Software ginecologia: programma gestionale
+  ginecologia | ArzaMed". H1 "SOFTWARE CARDIOLOGIA" / "SOFTWARE GINECOLOGIA".
+- H3 per funzione con la specialità nel nome (agenda cardiologo, cartella
+  clinica cardiologica, referti cardiologici) e FAQ commerciali (come scegliere,
+  quanto costa, dove conservo ECG ed ecografie).
+- Circa 1.200 parole per pagina: le nostre ne hanno 1.700-2.200. Il vantaggio di
+  ArzaMed non è il testo ma il dominio (anni, backlink, "oltre 3000 medici",
+  recensioni) e il menu che collega da ogni pagina 10 specialità e 20 pagine
+  di funzione.
+- Prezzi: 99 €/mese fino a 2 utenti, 249 € fino a 5, 499 € fino a 15; "100%
+  cloud". Il confronto nell'articolo sui gestionali per ginecologi è giusto.
+
+**Ricerca parole chiave (suggerimenti di Google, 30/11).** Hanno suggerimenti:
+"software cardiologia", "cartella clinica cardiologica", "software ginecologia",
+"cartella clinica ginecologica", "cartella ostetrica" (con pdf, modello,
+gravidanza, apertura, cartella clinica ostetrica), "gestionale studio medico",
+"miglior gestionale studio medico", "gestionale medico gratuito/cloud/open
+source". Nessun suggerimento per "gestionale cardiologico", "gestionale per
+cardiologi", "software per ginecologi", "software ecografia ostetrica": sono
+query rare.
+
+**Modifiche (da pubblicare):**
+- `/cardiologia`: titolo "Software Cardiologia: gestionale medico per
+  cardiologi | Corioli" (64 caratteri, prima 84 e tagliato da Google),
+  description e og:title nuovi; il paragrafo sotto l'hero dice "software
+  gestionale per lo studio di cardiologia: cartella clinica cardiologica";
+  H3 "Referto cardiologico pensato per essere letto da un collega"; due FAQ
+  nuove (import dal vecchio gestionale, agenda e fatturazione), verificate in
+  `CorioliGenerale` (`CsvImportService.ts` con Doctolib; nessuna agenda).
+- `/ginecologia`: titolo "Software Ginecologia e Ostetricia: gestionale medico
+  | Corioli" (62, prima 72); description e og:title nuovi; "cartella clinica
+  ginecologica e ostetrica" nel paragrafo sotto l'hero. Tolta dalla FAQ sul
+  prezzo la forbice "da 10€ a 99€-499€ al mese" dei concorrenti, senza fonte.
+- `next.config.mjs`: `www.corioli.it` → `corioli.it` con redirect permanente
+  (308). Provato in locale con l'header Host. Se nginx non passa l'Host
+  originale la regola non scatta: dopo il deploy controllare con
+  `curl -I https://www.corioli.it/cardiologia`.
+- Sitemap: lastmod delle due specialità al 30/11.
+- Build ok; in locale 9 FAQ per pagina, tutte presenti anche nel DOM.
+
+**Verifiche lasciate aperte dal giro del 16/11:** i 7 DOI (Matthews 1985,
+Wallace 2004, Mosteller 1987, Friedewald 1972, Martin 2013, Nordestgaard 2016,
+IOM 2009) aprono su Crossref l'articolo citato, con anno, volume e pagine
+giusti. La tabella IOM coincide con i valori noti della tabella S-1 del 2009, ma
+il testo non l'ho potuto rileggere: NAP e NCBI bloccano la lettura automatica.
+
+**Da fare per Pablo (fuori dal sito):**
+- Dati per capire il calo: lead per settimana da settembre (email o
+  `contact_form_submitted` su PostHog), download (`program_downloaded`),
+  Search Console (clic e impressioni ultimi 28 giorni contro i 28 precedenti,
+  query di `/cardiologia` e `/ginecologia`), Google Ads (spesa, clic,
+  modifiche alle campagne a novembre) e le etichette di conversione.
+- Una prova vera del modulo contatti.
+- Scheda Capterra/GetApp: la categoria "Software per cartelle cliniche
+  elettroniche (cardiologia)" di Capterra Italia ha 23 prodotti, tutti
+  americani; né Corioli né ArzaMed ci sono. La scheda è gratuita per il
+  produttore.
+- Schede Store verso `/ginecologia` e `/cardiologia`, titolo "Corioli
+  Ginecologia", prime recensioni; Bing Webmaster Tools; scheda Google Business.
+- Chiedere ad Appuntoo di inserire Corioli nel confronto dei software per
+  cardiologi, che è quarto su Google per "gestionale medico cardiologico".
+- Dopo la pubblicazione: `node seo/indexnow.mjs`.
+
+### Secondo giro, stesso giorno: "ricontrolla tutte le pagine, responsive e ottimizzato"
+
+**Come ho controllato.** Build di produzione in locale. Tutte le 64 pagine
+(sitemap più `/login`) caricate a 320, 360, 390, 768, 1024 e 1440 px, 384
+combinazioni: scroll orizzontale, testo sotto gli 11 px, aree di tocco sotto i
+24 px, contrasto del testo (WCAG AA), immagini, ordine dei titoli, pulsanti
+senza nome. Più un crawl SEO di 65 URL (title, description, canonical, H1,
+og:image, JSON-LD, link interni) e il peso di JavaScript e CSS per pagina.
+
+**Trovato e corretto:**
+- Scroll orizzontale su `superammortamento-2026-medici-centri-medici` a 320 e
+  360 px: "Superammortamento" a 36 px non stava nella riga. Titolo degli
+  articoli a 30 px da telefono (36 da 640 px, 48 da 768) con `hyphens-auto`,
+  e in `globals.css` `overflow-wrap: break-word` su h1-h3 come rete di
+  sicurezza.
+- Contrasto: `text-gray-400` (2,5:1) usato per testi veri, sotto il 4,5:1
+  richiesto. Passati a `text-gray-500` (4,8:1): "Senza carta di credito" su
+  `/prezzi`, i sinonimi e i conteggi del glossario, i conteggi del blog e
+  delle categorie, le etichette delle schede finte in home, "/anno" e
+  "/sessione" in home. Restano chiari solo i numeri decorativi (01, 02…).
+- Aree di tocco: i tre pallini della finestra nella galleria (12 px, a 8 px
+  l'uno dall'altro) ora si toccano su 24 px, hanno l'anello di focus da
+  tastiera e sono a 12 px di distanza; "Tutti gli articoli" nelle categorie
+  e le voci del menu desktop (usato anche dall'iPad in orizzontale) passano
+  da 20 a 36 px di area cliccabile, senza cambiare l'aspetto.
+- Video in cima alle specialità: chi ha "riduci movimento" attivo nel sistema
+  vede il poster e lo avvia col pulsante.
+- PostHog (circa 60 KB compressi) non si carica più a ogni visita: si scarica
+  solo dopo il consenso statistiche (`src/lib/posthog-client.ts`, che ora
+  esporta `posthog` per le pagine). JavaScript iniziale da 255-270 KB a
+  196-210 KB compressi per pagina (−23%). Provato con un server di sviluppo e
+  una chiave finta, invii bloccati: prima del consenso nessuna richiesta,
+  dopo il consenso pageview e clic tracciati partono.
+- SEO: campo `seoTitle` negli articoli per il solo tag `<title>` (l'H1 resta
+  quello lungo). Accorciati i 9 titoli oltre i 68 caratteri; 3 description di
+  articoli e 3 di categorie sotto i 160; `/specializzazioni` da 68 a 57
+  caratteri. Lasciati i quattro titoli da 66-68 caratteri degli articoli che
+  portano già clic (Hadlock, conservazione della cartella, età gestazionale,
+  percentili).
+
+**Controllato e a posto:** nessun link interno rotto (66 distinti), nessun
+H1 doppio o mancante, nessun pulsante senza nome, titoli in ordine, immagini
+servite alla misura giusta (gli avvisi erano loghi SVG e `srcset`), menu da
+telefono a 320 px, header a 1024 px, demo online di cardiologia da telefono.
+
+**Da fare fuori dal sito:**
+- Demo online di ginecologia da telefono: la striscia "Demo · dati non
+  salvati" copre il titolo della finestra "Nuova visita". Il difetto è
+  nell'app (`Desktop\Corioli\src\demo\DemoBanner.tsx`, `z-[60]` sopra le
+  finestre di HeroUI): va corretto lì e la demo ricopiata in `public/demo`.
+- Velocità reale da telefono: PageSpeed Insights non misurato (quota
+  esaurita). Dopo la pubblicazione: pagespeed.web.dev su `/ginecologia`,
+  `/cardiologia` e home.
+
+### Terzo giro, stesso giorno: "migliora"
+
+**Confronto dei gestionali riscritto con i dati dei siti ufficiali (consultati il
+30/11/2026).** `migliori-software-gestionali-medici-italia` aveva il titolo
+"Migliori software gestionali per medici (2026)" ma non nominava un solo
+software: ora confronta sei prodotti in due tabelle, una per la cardiologia e
+una per la ginecologia (dove stanno i dati, cosa coprono, prezzo pubblicato,
+prova), con 5 FAQ e 6 fonti. Slug invariato. Dati letti:
+- ArzaMed: cloud; 99 €/mese fino a 2 utenti, 249 € fino a 5, 499 € fino a 15.
+- Cuorum (GEA soluzioni, Torino): installato nello studio, anche in rete e su
+  tablet; prezzo su preventivo.
+- Cardio Manager (cardiomanager.it): web, server in Italia; 1.990 €/anno + IVA
+  e 499 € di setup (Advanced 3.990 € + 699 €); ricetta dematerializzata SSN,
+  FSE 2.0, medicina dello sport.
+- Gynobase: web con versione Portable; 129 €/anno IVA inclusa, primo mese
+  gratuito.
+- WindDoctor: cloud, gestionale fiscale (fatture, Sistema TS, appuntamenti):
+  gratis fino a 12 documenti/anno, poi da 10 €/mese. Il sito non cita una
+  cartella clinica.
+
+**Errori corretti nel confronto della ginecologia** (`gestionale-per-ginecologi-cosa-cercare`
+e tabella in `blog/[slug]/page.tsx`): il prezzo di Gynobase era "su
+richiesta" ed è pubblicato (129 €/anno); a WindDoctor attribuivamo "cartelle
+cliniche digitali" che il suo sito non cita; giudizi come "calcolatori
+limitati" o "interfaccia" sostituiti da "non citati sul sito".
+
+**Ostetricia allineata alla linea guida ISS-SNLG Gravidanza fisiologica**
+(parte 2, SNLG 1/2025 rivista il 30/7/2026; parte 3, SNLG 1/2026 del 4/3/2026,
+lette sui PDF):
+- `aumento-di-peso-in-gravidanza-bmi-pregravidico` diceva di leggere il peso
+  "a ogni visita": la linea guida raccomanda il BMI a tutte al primo bilancio
+  e di non pesare a ogni bilancio le normopeso (BMI 18,5-24,9). Nuova sezione,
+  keyPoint, FAQ e fonte.
+- `calcolo-eta-gestazionale-settimane-gravidanza`: datazione ecografica
+  riscritta con ISS 2026 (ecografia del primo trimestre a tutte, idealmente
+  11+0-13+6, CRL fino a 84 mm, oltre con HC o HC+FL, PMA esclusa) e soglie
+  ACOG CO 700 lette sul testo integrale (5 giorni prima di 9+0, 7 fino a
+  13+6). Aggiunti keyPoints e le prime fonti dell'articolo.
+- `biometria-fetale-bpd-hc-ac-fl`: nuova sezione su quando si fa (11+0-13+6,
+  19+0-21+0, niente ecografia di crescita di routine nel terzo trimestre,
+  lunghezza fondo-sinfisi dopo 24 settimane).
+- Glossario, voce "Datazione della gravidanza", allineata.
+
+**Datazione dalla CRL nell'app: corretta.** In `Desktop\Corioli` la formula
+lineare sbagliata è stata sostituita il 7/11 da Robinson e Fleming 1975
+(GA = 8,052 × √CRL + 23,73, 3-84 mm) con le soglie ACOG e un test; la
+correzione è nella 1.5.1 del 29/11. Gli articoli ora la citano.
+
+**Articolo nuovo:** `cartella-ostetrica-cosa-contiene` (Ostetricia), sulla query
+clinica con più suggerimenti di Google ("cartella ostetrica" e 7 varianti).
+Cosa registrare al primo bilancio, a ogni controllo e alle ecografie, con una
+tabella di 12 righe e la forza di ogni raccomandazione ISS. La sezione su
+Corioli elenca solo campi verificati in `AddVisit.tsx`; dice cosa non ha un
+campo (fondo-sinfisi, domande di Whooley).
+
+**Altro:** casella privacy del modulo contatti da 16 a 20 px; `llms.txt` con
+tre query nuove. Build ok, 66 pagine senza link rotti, dati strutturati e FAQ
+controllati sulle sei pagine toccate.
+
+**Da segnalare a Pablo (prodotto, non sito):**
+- Ricetta bianca elettronica: l'OMCeO di Pordenone (2/3/2026) scrive che
+  l'obbligo "dovrebbe" partire nel 2026, che le farmacie accettano ancora la
+  carta e che le associazioni chiedono l'esenzione per i liberi
+  professionisti. Corioli stampa ricette in PDF: da seguire.
+- La linea guida ISS chiede di consegnare alla donna una copia integrale
+  della documentazione elettronica e di riportare la lunghezza fondo-sinfisi
+  su un grafico: oggi l'app produce il referto PDF di ogni visita, ma non ha
+  né l'esportazione di tutta la gravidanza né il campo fondo-sinfisi.
+
+**Rimandato al prossimo giro:** "Aprire uno studio medico privato" (ha
+suggerimenti: requisiti, quanto costa), da fare con le fonti normative lette.
+
+**Tabelle da telefono (stesso giro).** Le tabelle da tre colonne in su
+tenevano 560-640 px e da telefono si scorrevano di lato, con le ultime colonne
+(per esempio la forza della raccomandazione o il prezzo) fuori schermo e
+nessun segnale. Ora sotto i 640 px diventano schede, una per riga, con il nome
+della colonna davanti a ogni valore (`TabellaInSchede` in
+`src/app/blog/[slug]/page.tsx`); da 640 px in su resta la tabella. Vale anche
+per il confronto della ginecologia, la cui nota diceva ancora "consultate ad
+agosto 2026". Controllo su tutti gli articoli a 320, 390 e 768 px: nessuno
+scroll laterale, 13 tabelle in schede da telefono, 15 tabelle da tablet.
+
+**Demo online di ginecologia, corretta (stesso giorno, sessione a parte).** La
+striscia "Demo · dati non salvati" passa da `z-[60]` a `z-40` in
+`src/demo/DemoBanner.tsx` (in `Desktop\Corioli`, ramo develop, e in
+`Desktop\Corioli-demo`, ramo `demo-web`, da cui si costruisce la demo). Nuova
+build in `public/demo/ginecologia/`, ottimizzata con `scripts/ottimizza-demo.py`.
+Verificato a 375×812: il titolo e la X della finestra "Nuova visita" si vedono;
+prima, nell'anteprima a schermo intero la X era coperta e da telefono quella
+finestra non si chiudeva. Niente commit.
+
+**Link alla demo online (stesso giorno, richiesto da Pablo).** Su `/ginecologia`
+e `/cardiologia`, accanto al pulsante principale, c'è "Prova la demo nel
+browser" (stile secondario, come "Guarda cosa contiene"): porta direttamente a
+`/demo/<specialità>/` in una nuova scheda e manda a PostHog l'evento
+`demo_online_opened` con edizione e posizione (`DemoLink` in
+`src/components/DownloadLinks.tsx`). Da telefono è l'unico modo di provare
+Corioli subito, perché l'app si installa solo su Windows. Verificato a 375,
+640-768 (su cardiologia i tre pulsanti vanno su due righe), 1024 e 1280 px:
+nessuno scroll laterale; il link è alto 48 px con testo a 16 px.
+
+### Pubblicazione, sera del 30/11: controllo sul sito online
+
+Pubblicato da Pablo e verificato su `https://corioli.it`:
+- Le 64 URL della sitemap rispondono 200, ognuna con il canonical giusto e
+  senza titoli doppi. `cartella-ostetrica-cosa-contiene` è online e in sitemap.
+- Titoli nuovi online: "Software Cardiologia: gestionale medico per
+  cardiologi", "Software Ginecologia e Ostetricia: gestionale medico",
+  "Migliori gestionali medici in Italia: confronto 2026". Misurati in Arial
+  20 px, il carattere dei titoli di Google: il più lungo è 593 px, nessuno
+  supera i circa 600 px della riga.
+- `https://www.corioli.it/...` risponde 308 verso `https://corioli.it/...`:
+  nginx passa l'Host e il redirect di `next.config.mjs` funziona.
+  `http://www` fa due salti (301 verso https://www, poi 308), che va bene.
+- Demo di ginecologia e cardiologia: l'`index.html` online è identico alla
+  copia in `public/demo/` e i file JS e CSS rispondono 200. Il link "Prova la
+  demo nel browser" c'è su tutte e due le pagine.
+- FAQPage con 9 domande su /cardiologia e /ginecologia e 5 sull'articolo
+  nuovo. Lastmod delle specialità al 30/11. `llms.txt` e `llms-full.txt`
+  aggiornati, robots invariato.
+
+**IndexNow lanciato la sera stessa**, con l'ok di Pablo: "202 Accepted, 64 URL
+inviati". 202 vuol dire ricevuto, con la chiave ancora in verifica.
+
+**Resta a Pablo:**
+- Search Console: sitemap e "Richiedi indicizzazione" per /cardiologia,
+  /ginecologia, il confronto e la cartella ostetrica;
+- Bing Webmaster Tools;
+- prova da Safari su iPhone.

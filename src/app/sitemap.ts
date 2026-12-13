@@ -34,13 +34,14 @@ const staticPages: StaticEntry[] = [
   // ultimi articoli, e /funzionalita, /specializzazioni, /cardiologia, /gdpr e
   // /download hanno perso claim che l'app non rispetta (consenso digitale,
   // datazione dal CRL, E/e', versione ferma alla 1.2.1). Le altre pagine
-  // statiche restano a STATIC_PAGES_UPDATED.
+  // statiche restano a STATIC_PAGES_UPDATED. Il 30/11 le due specialità hanno
+  // titoli e testi sulle query più cercate e /cardiologia due FAQ in più.
   { path: '', changeFrequency: 'monthly', priority: 1, lastModified: '2026-10-21' },
   // Allineata a PAGE_UPDATED in src/app/funzionalita/page.tsx.
   { path: '/funzionalita', changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-10-21' },
   { path: '/specializzazioni', changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-10-21' },
-  { path: '/ginecologia', changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-10-13' },
-  { path: '/cardiologia', changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-10-21' },
+  { path: '/ginecologia', changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-11-30' },
+  { path: '/cardiologia', changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-11-30' },
   { path: '/prezzi', changeFrequency: 'monthly', priority: 0.8 },
   // Allineata a PAGE_UPDATED in src/app/chi-siamo/page.tsx.
   { path: '/chi-siamo', changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-09-29' },

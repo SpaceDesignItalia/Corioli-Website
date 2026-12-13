@@ -131,7 +131,7 @@ export default async function CategoriaPage({
         <nav aria-label="Percorso" className="mb-10">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors"
+            className="inline-flex items-center gap-2 py-2 -my-2 text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors"
           >
             <ArrowLeft size={16} /> Tutti gli articoli
           </Link>
@@ -147,7 +147,7 @@ export default async function CategoriaPage({
           <p className="text-lg text-gray-600 leading-relaxed">
             {category.meta.intro}
           </p>
-          <p className="text-sm text-gray-400 mt-6">
+          <p className="text-sm text-gray-500 mt-6">
             {categoryPosts.length}{" "}
             {categoryPosts.length === 1 ? "articolo" : "articoli"}
           </p>
@@ -175,7 +175,7 @@ export default async function CategoriaPage({
                 className="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-medium text-gray-600 hover:border-brand-300 hover:text-brand-700 transition-colors"
               >
                 {item.name}{" "}
-                <span className="text-gray-400">({item.count})</span>
+                <span className="text-gray-500">({item.count})</span>
               </Link>
             ))}
         </nav>

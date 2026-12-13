@@ -7,6 +7,19 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400, // 31 giorni: sono asset statici che cambiano di rado
   },
+  // www.corioli.it rispondeva 200 con le stesse pagine (30/11/2026), e la
+  // scheda Store di Corioli Cardiologia punta lì: un solo host per Google e
+  // Bing. Se nginx non passa l'Host originale la regola non scatta e basta.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.corioli.it" }],
+        destination: "https://corioli.it/:path*",
+        permanent: true,
+      },
+    ];
+  },
   // Le demo non devono comparire nei motori di ricerca.
   async headers() {
     return [

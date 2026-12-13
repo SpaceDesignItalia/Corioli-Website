@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 
 interface Articolo {
   slug: string;

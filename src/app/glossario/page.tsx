@@ -86,7 +86,7 @@ export default function GlossarioPage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-medium text-gray-700 hover:border-brand-200 hover:text-brand-700 transition-colors"
             >
               {group.title}
-              <span className="text-gray-400 text-xs">
+              <span className="text-gray-500 text-xs">
                 {glossaryTerms.filter((term) => term.group === group.id).length}
               </span>
             </a>
@@ -120,7 +120,7 @@ export default function GlossarioPage() {
                         {term.term}
                       </h3>
                       {term.aliases && (
-                        <p className="text-sm text-gray-400 mt-1">
+                        <p className="text-sm text-gray-500 mt-1">
                           Anche: {term.aliases.join(", ")}
                         </p>
                       )}

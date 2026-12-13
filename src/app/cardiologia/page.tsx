@@ -6,7 +6,7 @@ import Link from "next/link";
 import ScreenshotGallery, { type Screenshot } from "@/components/ScreenshotGallery";
 import VideoDemo from "@/components/VideoDemo";
 import FaqList from "@/components/FaqList";
-import { MacRequestLink, RicordaEdizione, StoreLink } from "@/components/DownloadLinks";
+import { DemoLink, MacRequestLink, RicordaEdizione, StoreLink } from "@/components/DownloadLinks";
 import {
   Activity,
   AlertTriangle,
@@ -18,16 +18,19 @@ import {
   FileText,
   HeartPulse,
   Lock,
+  MonitorPlay,
   Users,
 } from "lucide-react";
 
+// Titolo con la query più cercata in testa ("software cardiologia", l'unica
+// delle varianti con suggerimenti di Google al 30/11/2026, come fa ArzaMed) e
+// sotto i ~600px che Google mostra: il vecchio da 84 caratteri veniva tagliato.
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Gestionale per Cardiologi | Software Cardiologia e Cartella Cardiologica — Corioli",
+    absolute: "Software Cardiologia: gestionale medico per cardiologi | Corioli",
   },
   description:
-    "Gestionale per cardiologi: cartella cardiologica, referto ECG ed ecocardiogramma, TC coronarica e indici calcolati. Scaricalo dal Microsoft Store.",
+    "Software di cardiologia per lo studio: cartella clinica cardiologica, referti di ECG, ecocardiogramma, Holter e TC coronarica. Prova gratuita di 30 giorni.",
   keywords: [
     "gestionale per cardiologi",
     "gestionale cardiologico",
@@ -53,8 +56,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...pageOpenGraph,
-    title:
-      "Gestionale per Cardiologi | Software Cardiologia e Cartella Cardiologica — Corioli",
+    title: "Software Cardiologia: gestionale medico per cardiologi | Corioli",
     description:
       "Cartella clinica cardiologica, referto ECG ed ecocardiogramma, TC coronarica e indici calcolati in un unico software desktop. Disponibile sul Microsoft Store, con 30 giorni di prova.",
     url: "https://corioli.it/cardiologia",
@@ -190,9 +192,21 @@ const faqs = [
       "No. Corioli Cardiologia non è un dispositivo medico certificato e gli indici calcolati sono strumenti di supporto alla scrittura del referto: non pongono diagnosi, non propongono soglie terapeutiche e vanno letti nel contesto clinico complessivo. È una scelta esplicita, dichiarata anche dentro l'applicazione.",
   },
   {
-    question: "Quanto costa e si può provare prima?",
+    question: "Quanto costa Corioli Cardiologia e si può provare prima?",
     answer:
       "Il prezzo è lo stesso di tutto Corioli: 30€ al mese, tutto incluso, senza moduli a pagamento. La prova gratuita dura 30 giorni, senza carta di credito e senza vincoli contrattuali. La migrazione dei dati storici da Word, Excel o da un altro gestionale è su preventivo.",
+  },
+  // Verificate il 30/11/2026 in CorioliGenerale: import in
+  // services/CsvImportService.ts (anche Doctolib); nessuna agenda fra le pagine.
+  {
+    question: "Posso importare i pazienti dal vecchio gestionale?",
+    answer:
+      "Sì. Pazienti e appuntamenti si importano da CSV, compreso l'elenco pazienti esportato da Doctolib, con il controllo del codice fiscale e dei doppioni. Per gli archivi in Word, Excel o in altri formati la migrazione dei dati storici è un servizio su preventivo, calcolato in base al formato e alla dimensione dell'archivio.",
+  },
+  {
+    question: "Corioli Cardiologia gestisce anche agenda e fatturazione?",
+    answer:
+      "Non ancora. Corioli Cardiologia copre la parte clinica: cartella clinica cardiologica, visita, esami strumentali, indici calcolati, referti e documenti del paziente. Per appuntamenti e fatture serve ancora uno strumento separato: è un limite da considerare se cerchi un'unica soluzione per clinica e amministrazione.",
   },
 ];
 
@@ -385,7 +399,7 @@ const features = [
   },
   {
     icon: FileText,
-    title: "Referto pensato per essere letto da un collega",
+    title: "Referto cardiologico pensato per essere letto da un collega",
     description:
       "Referto di visita, ricetta, certificato e richiesta di esame come documenti PDF. Le sezioni hanno un'intestazione su barra grigia e le misure stanno in tabella: con una dozzina di valori per modulo, la riga continua separata da punti era illeggibile.",
   },
@@ -613,7 +627,8 @@ export default function CardiologiaPage() {
             />
 
             <div className="mt-10 sm:mt-12 flex flex-col items-center text-center px-2">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+              {/* sm:flex-wrap: con tre voci, fra 640 e 768px la riga non ci sta. */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-x-4 sm:gap-y-1 w-full sm:w-auto">
                 <StoreLink
                   edizione="cardiologia"
                   location="cardiologia_hero"
@@ -622,9 +637,16 @@ export default function CardiologiaPage() {
                   <Image src="/ms-store-badge.svg" alt="Microsoft" width={20} height={20} />
                   Scarica per Windows
                 </StoreLink>
+                <DemoLink
+                  edizione="cardiologia"
+                  location="cardiologia_hero"
+                  className="inline-flex items-center justify-center gap-2 text-brand-800 bg-white border-2 border-brand-700 px-6 py-3 sm:py-4 rounded-xl font-semibold hover:bg-brand-50 transition-colors"
+                >
+                  <MonitorPlay size={18} aria-hidden="true" /> Prova la demo nel browser
+                </DemoLink>
                 <Link
                   href="#funzionalita"
-                  className="inline-flex items-center justify-center gap-2 text-brand-700 px-6 py-3 sm:py-4 rounded-xl font-semibold hover:text-brand-800 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 text-brand-800 bg-white border-2 border-brand-700 px-6 py-3 sm:py-4 rounded-xl font-semibold hover:bg-brand-50 transition-colors"
                 >
                   Guarda cosa contiene <ArrowRight size={18} />
                 </Link>
@@ -651,8 +673,9 @@ export default function CardiologiaPage() {
             paragrafo sopra era il testo dell'hero. */}
         <section className="max-w-4xl mx-auto px-6 md:px-12 pt-8 md:pt-12 mb-24 md:mb-32">
           <p className="text-lg md:text-xl text-gray-600 leading-relaxed text-center text-balance mb-10 md:mb-12">
-            Corioli Cardiologia è il gestionale cardiologico per l&apos;ambulatorio:
-            cartella clinica, moduli per elettrocardiogramma, ecocardiogramma e
+            Corioli Cardiologia è il software gestionale per lo studio di
+            cardiologia: cartella clinica cardiologica, moduli per
+            elettrocardiogramma, ecocardiogramma e
             TC coronarica, indici calcolati con la formula in chiaro e referti
             PDF pronti da consegnare. I dati delle persone che segui restano nel
             tuo studio.

@@ -288,10 +288,11 @@ export default function ScreenshotGallery({
                 isFullscreen ? "rounded-none sm:rounded-t-2xl" : "rounded-t-2xl"
               }`}
             >
-              <div className="flex gap-2 group/lights items-center shrink-0">
+              {/* gap-3 e before:-inset-1.5: ogni pallino si tocca su 24px senza invadere il vicino. */}
+              <div className="flex gap-3 group/lights items-center shrink-0">
                 <button
                   onClick={() => setIsFullscreen(false)}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#FF5F56] border border-[#E0443E] flex items-center justify-center relative overflow-hidden focus:outline-none transition-all duration-300 hover:brightness-110 hover:scale-[1.2] active:scale-90 shadow-sm"
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#FF5F56] border border-[#E0443E] flex items-center justify-center relative before:absolute before:-inset-1.5 before:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 transition-all duration-300 hover:brightness-110 hover:scale-[1.2] active:scale-90 shadow-sm"
                   title="Chiudi"
                 >
                   <X
@@ -302,7 +303,7 @@ export default function ScreenshotGallery({
                 </button>
                 <button
                   onClick={() => setIsFullscreen(false)}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#FFBD2E] border border-[#DEA123] flex items-center justify-center relative overflow-hidden focus:outline-none transition-all duration-300 hover:brightness-110 hover:scale-[1.2] active:scale-90 shadow-sm"
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#FFBD2E] border border-[#DEA123] flex items-center justify-center relative before:absolute before:-inset-1.5 before:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 transition-all duration-300 hover:brightness-110 hover:scale-[1.2] active:scale-90 shadow-sm"
                   title="Riduci"
                 >
                   <Minus
@@ -313,7 +314,7 @@ export default function ScreenshotGallery({
                 </button>
                 <button
                   onClick={() => setIsFullscreen(!isFullscreen)}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#27C93F] border border-[#1AAB29] flex items-center justify-center relative overflow-hidden focus:outline-none transition-all duration-300 hover:brightness-110 hover:scale-[1.2] active:scale-90 shadow-sm"
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#27C93F] border border-[#1AAB29] flex items-center justify-center relative before:absolute before:-inset-1.5 before:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 transition-all duration-300 hover:brightness-110 hover:scale-[1.2] active:scale-90 shadow-sm"
                   title={
                     isFullscreen ? "Esci da schermo intero" : "Schermo intero"
                   }

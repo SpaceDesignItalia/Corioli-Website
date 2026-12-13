@@ -19,6 +19,12 @@ body {
   color: #1e3a8a;
 }
 
+/* Una parola lunga ("Superammortamento", "Elettrocardiogramma") in un titolo
+   grande va a capo invece di uscire dallo schermo su un telefono da 320px. */
+h1, h2, h3 {
+  overflow-wrap: break-word;
+}
+
 .text-balance {
   text-wrap: balance;
 }

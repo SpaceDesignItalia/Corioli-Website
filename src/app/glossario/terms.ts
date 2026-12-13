@@ -69,7 +69,7 @@ export const glossaryGroups: GlossaryGroup[] = [
 // /glossario nella sitemap sia il dateModified del DefinedTermSet: aggiornala
 // quando aggiungi o correggi una voce, altrimenti la pagina dichiara una
 // freschezza che non ha.
-export const GLOSSARY_UPDATED = "2026-11-02";
+export const GLOSSARY_UPDATED = "2026-11-30";
 
 export const glossaryTerms: GlossaryTerm[] = [
   // --- Gestionale e cartella clinica ---
@@ -328,9 +328,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     aliases: ["regola di Naegele", "data presunta del parto", "DPP"],
     group: "ostetricia",
     definition:
-      "Determinazione dell'epoca di gravidanza e della data presunta del parto. Il metodo classico è la regola di Naegele: al primo giorno dell'ultima mestruazione si aggiungono 7 giorni, si sottraggono 3 mesi e si aggiunge un anno, per circa 280 giorni complessivi. Assume però un ciclo regolare di 28 giorni: nel primo trimestre la misura della lunghezza cranio-caudale (CRL) è il metodo più accurato e può sostituire la datazione mestruale.",
+      "Determinazione dell'epoca di gravidanza e della data presunta del parto. Il metodo classico è la regola di Naegele: al primo giorno dell'ultima mestruazione si aggiungono 7 giorni, si sottraggono 3 mesi e si aggiunge un anno, per circa 280 giorni complessivi. Assume però un ciclo regolare di 28 giorni: nel primo trimestre la misura della lunghezza vertice-sacro (CRL) è più accurata, e la linea guida ISS-SNLG Gravidanza fisiologica del 2026 raccomanda di offrire a tutte un'ecografia per la datazione, idealmente fra 11+0 e 13+6 settimane, con la CRL fino a 84 mm.",
     detail:
-      "Stabilita una volta, la datazione va mantenuta coerente per tutta la gravidanza: un errore di pochi giorni si propaga a cascata su biometria e percentili. Le soglie esatte di revisione vanno verificate sulle linee guida di riferimento.",
+      "Stabilita una volta, la datazione va mantenuta coerente per tutta la gravidanza: un errore di pochi giorni si propaga a cascata su biometria e percentili. L'ACOG cambia la data presunta se l'ecografia si discosta dall'ultima mestruazione di più di 5 giorni prima delle 9 settimane o di più di 7 giorni fino a 13+6; oltre le 13+6 settimane si data con la circonferenza cranica, da sola o con la lunghezza del femore.",
   },
   {
     slug: "biometria-fetale",

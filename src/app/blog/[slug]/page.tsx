@@ -49,6 +49,8 @@ type ComparisonRow = {
   highlight?: boolean;
 };
 
+// Riverificata sui siti ufficiali il 30/11/2026: dove il sito non dice nulla
+// si scrive "non citati sul sito", non un giudizio.
 const gynecologySoftwareComparison: ComparisonRow[] = [
   {
     name: "Corioli",
@@ -62,30 +64,78 @@ const gynecologySoftwareComparison: ComparisonRow[] = [
   {
     name: "ArzaMed",
     deployment: "Cloud",
-    fetalCalculators: "Limitati — focus su gestione amministrativa",
-    obstetricRecord: "Sì — modulo ginecologia personalizzabile",
+    fetalCalculators: "Non citati sul sito",
+    obstetricRecord: "Cartella clinica personalizzabile per specialità",
     freeTrial: "Demo gratuita su richiesta",
     price: "da 99€/mese (fino a 2 utenti)",
   },
   {
     name: "Gynobase",
-    deployment: "Cloud + versione desktop offline",
+    deployment: "Web, con versione Portable",
     // "interfaccia datata" era un giudizio, non un dato: in una pubblicità
     // comparativa si confrontano caratteristiche verificabili.
-    fetalCalculators: "Parziali — strumenti di base",
+    fetalCalculators: "Non citati sul sito",
     obstetricRecord: "Sì — visite in gravidanza e ginecologia",
-    freeTrial: "Demo e registrazione",
-    price: "Su richiesta",
+    freeTrial: "Primo mese gratuito e demo online",
+    price: "129€/anno IVA inclusa",
   },
   {
     name: "WindDoctor",
     deployment: "Cloud",
-    fetalCalculators: "Generici — non verticali per ostetricia",
-    obstetricRecord: "Parziale — cartelle cliniche generiche",
-    freeTrial: "Prova gratuita limitata (12 documenti/anno)",
+    fetalCalculators: "Non citati sul sito",
+    obstetricRecord: "Non citata: gestionale fiscale e appuntamenti",
+    freeTrial: "Gratis fino a 12 documenti/anno",
     price: "da 10€/mese",
   },
 ];
+
+const confrontoColonne = ["Nome", "Cloud/Desktop", "Calcolatori fetali", "Cartella ostetrica", "Prova gratuita", "Prezzo indicativo"];
+const confrontoNota =
+  "* Prezzi e funzionalità basati su informazioni pubbliche consultate il 30 novembre 2026. I listini dei fornitori cambiano con frequenza: verificare sempre sul sito ufficiale prima di decidere.";
+
+// Da telefono una tabella da tre colonne in su non sta nello schermo e
+// scorrendola di lato le ultime colonne restavano nascoste: sotto i 640px la
+// stessa tabella diventa una scheda per riga, con il nome della colonna
+// davanti a ogni valore. Da 640px in su si vede la tabella vera.
+function TabellaInSchede({
+  caption,
+  columns,
+  rows,
+  note,
+}: {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+  note?: string;
+}) {
+  return (
+    <div className="sm:hidden my-8 overflow-hidden rounded-2xl border border-gray-200 shadow-sm not-prose">
+      {caption && (
+        <p className="m-0 px-4 py-3 font-heading font-bold text-base text-gray-900 bg-gray-50 border-b border-gray-200">
+          {caption}
+        </p>
+      )}
+      <ul className="m-0 p-0 list-none divide-y divide-gray-100">
+        {rows.map((row) => (
+          <li key={row[0]} className="m-0 px-4 py-3">
+            <p className="m-0 font-semibold text-gray-900">{row[0]}</p>
+            <dl className="m-0 mt-1.5 space-y-1 text-sm">
+              {row.slice(1).map((cell, i) => (
+                <div key={columns[i + 1]}>
+                  <dt className="inline font-medium text-gray-500">{columns[i + 1]}: </dt>
+                  <dd className="inline m-0 text-gray-700">{cell}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      {note && (
+        <p className="m-0 px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">{note}</p>
+      )}
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -125,11 +175,13 @@ export async function generateMetadata({
     };
   }
 
+  // seoTitle accorcia solo il tag <title>; H1, og:title e schema restano title.
+  const metaTitle = post.seoTitle ?? post.title;
   return {
     // Il template del layout aggiunge " | Corioli" (10 caratteri): sui titoli
     // lunghi spingerebbe oltre i ~60 che Google mostra, tagliando la parte
     // che descrive l'articolo invece del marchio.
-    title: post.title.length > 52 ? { absolute: post.title } : post.title,
+    title: metaTitle.length > 52 ? { absolute: metaTitle } : metaTitle,
     description: post.description,
     alternates: {
       canonical: `/blog/${slug}`,
@@ -288,7 +340,7 @@ export default async function BlogPostPage({
               {minutes} min di lettura
             </span>
           </div>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight hyphens-auto">
             {post.title}
           </h1>
         </div>
@@ -408,11 +460,21 @@ export default async function BlogPostPage({
                   )}
                 </figure>
               )}
+              {section.table && section.table.columns.length > 2 && (
+                <TabellaInSchede
+                  caption={section.table.caption}
+                  columns={section.table.columns}
+                  rows={section.table.rows}
+                  note={section.table.note}
+                />
+              )}
               {section.table && (
-                <div className="my-8 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm not-prose">
-                  {/* Da tre colonne in su la tabella tiene 560px e da telefono si
-                      scorre di lato; con due colonne il testo va a capo e sta
-                      nello schermo senza scorrere. */}
+                <div
+                  className={`my-8 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm not-prose${section.table.columns.length > 2 ? " hidden sm:block" : ""}`}
+                >
+                  {/* Da tre colonne in su la tabella tiene 560px e sotto i 640px
+                      lascia il posto alle schede; con due colonne il testo va a
+                      capo e sta nello schermo anche da telefono. */}
                   <table
                     className={`w-full text-sm text-left${section.table.columns.length > 2 ? " min-w-[560px]" : ""}`}
                   >
@@ -454,28 +516,29 @@ export default async function BlogPostPage({
                 </div>
               )}
               {section.variant === "comparison-table" && (
-                <div className="my-8 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+                <TabellaInSchede
+                  columns={confrontoColonne}
+                  rows={gynecologySoftwareComparison.map((row) => [
+                    row.name,
+                    row.deployment,
+                    row.fetalCalculators,
+                    row.obstetricRecord,
+                    row.freeTrial,
+                    row.price,
+                  ])}
+                  note={confrontoNota}
+                />
+              )}
+              {section.variant === "comparison-table" && (
+                <div className="hidden sm:block my-8 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
                   <table className="w-full min-w-[640px] text-sm text-left">
                     <thead>
                       <tr className="bg-brand-50 border-b border-brand-100">
-                        <th className="px-4 py-3 font-bold text-gray-900">
-                          Nome
-                        </th>
-                        <th className="px-4 py-3 font-bold text-gray-900">
-                          Cloud/Desktop
-                        </th>
-                        <th className="px-4 py-3 font-bold text-gray-900">
-                          Calcolatori fetali
-                        </th>
-                        <th className="px-4 py-3 font-bold text-gray-900">
-                          Cartella ostetrica
-                        </th>
-                        <th className="px-4 py-3 font-bold text-gray-900">
-                          Prova gratuita
-                        </th>
-                        <th className="px-4 py-3 font-bold text-gray-900">
-                          Prezzo indicativo
-                        </th>
+                        {confrontoColonne.map((column) => (
+                          <th key={column} className="px-4 py-3 font-bold text-gray-900">
+                            {column}
+                          </th>
+                        ))}
                       </tr>
                     </thead>
                     <tbody>
@@ -511,10 +574,7 @@ export default async function BlogPostPage({
                     </tbody>
                   </table>
                   <p className="px-4 py-3 text-sm text-gray-500 bg-gray-50 border-t border-gray-100">
-                    * Prezzi e funzionalità basati su informazioni pubbliche
-                    consultate ad agosto 2026. I listini dei fornitori cambiano
-                    con frequenza: verificare sempre sul sito ufficiale prima
-                    di decidere.
+                    {confrontoNota}
                   </p>
                 </div>
               )}

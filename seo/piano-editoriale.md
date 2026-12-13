@@ -45,11 +45,17 @@ download o modulo.
   30€/mese tutto incluso, prova 30 giorni, migrazione su preventivo.
 - Mai cambiare lo slug di un articolo pubblicato.
 
-## Prossimo giro (scelto da Claude, 2/11/2026)
+## Prossimo giro (rivisto da Claude il 30/11/2026)
 
 Pablo lascia a Claude la scelta dei temi. Per il prossimo giro:
 
+0. ~~Cartella ostetrica~~: fatto il 30/11/2026 (`cartella-ostetrica-cosa-contiene`,
+   sulla linea guida ISS 2025-2026). Gli esami esenti del DPCM LEA non sono
+   nell'articolo: una fonte regionale cita un DPCM del 7/8/2026 che li
+   modifica, da leggere prima di scriverne.
 1. **Aprire uno studio medico privato: cosa serve** (Normativa/Gestione Studio).
+   Suggerimenti di Google al 30/11: "requisiti per aprire uno studio medico
+   privato", "quanto costa aprire uno studio medico privato".
    La query "studio medico privato" arriva già su Search Console e chi apre
    uno studio cerca anche un gestionale: è il tema con più intento commerciale.
    Regole regionali da verificare una per una; fonti primarie nazionali per
@@ -58,24 +64,31 @@ Pablo lascia a Claude la scelta dei temi. Per il prossimo giro:
    valvolare** (Cardiologia). Tabella di gradi di severità dalle linee guida
    ESC/EACTS sulle valvulopatie più recenti; nell'app ci sono gradienti aortici
    e area valvolare aortica (da riverificare in `CorioliGenerale`).
-3. **HOMA-IR: come si calcola e come si interpreta** (Ginecologia, utile anche
-   in cardiologia). È calcolato in entrambe le app; formula di Matthews 1985;
-   le soglie cambiano da popolazione a popolazione: dirlo, non inventarne una.
-4. **Aggiornamenti:** `migliori-software-gestionali-medici-italia` (prezzi dei
-   concorrenti "consultati ad agosto 2026" da riverificare sui siti ufficiali)
-   e `cos-e-cartella-clinica-elettronica-come-sceglierla`.
+3. ~~HOMA-IR~~: fatto il 16/11/2026 (`homa-ir-come-si-calcola-e-si-interpreta`).
+4. **Aggiornamenti:** `cos-e-cartella-clinica-elettronica-come-sceglierla`
+   (il confronto dei gestionali è stato riscritto il 30/11). I prezzi dei
+   concorrenti nei due confronti vanno riletti ogni 3 mesi: prossimo
+   controllo a fine febbraio 2027.
+5. ~~Software per cardiologi: confronto~~: coperto il 30/11 dalla tabella
+   della cardiologia in `migliori-software-gestionali-medici-italia`. Un
+   articolo dedicato ha senso solo se Search Console mostra impressioni su
+   "software cardiologia" per quella pagina.
+6. **Da seguire, non da scrivere ancora:** ricetta bianca elettronica. Ha molti
+   suggerimenti (quanto dura, elettronica, ripetibile, sistema TS), ma
+   l'obbligo per i liberi professionisti non è chiaro al 30/11/2026 (OMCeO
+   Pordenone, 2/3/2026: "dovrebbe" partire nel 2026). Va scritto con il testo
+   di legge in mano, e riguarda anche l'app, che stampa ricette in PDF.
 
 ## Coda degli aggiornamenti (giovedì)
 
 In ordine di priorità: prima gli articoli ad alto intento commerciale, che sono
 quelli che portano download e richieste. Spuntare quando fatto, con la data.
 
-- [ ] `migliori-software-gestionali-medici-italia` — confronto: verificare ogni
-      claim sui concorrenti sui loro siti ufficiali, togliere ciò che non regge;
-      aggiungere keyPoints, tabella, fonti, FAQ.
-- [x] `gestionale-per-ginecologi-cosa-cercare` — fatto il 2/11/2026 (keyPoints,
-      fonti Hadlock/FMF, claim allineati all'app). Restano da riverificare i
-      prezzi dei concorrenti, "consultati ad agosto 2026".
+- [x] `migliori-software-gestionali-medici-italia` — riscritto il 30/11/2026:
+      sei prodotti in due tabelle con i dati dei siti ufficiali, FAQ, fonti.
+- [x] `gestionale-per-ginecologi-cosa-cercare` — fatto il 2/11/2026; prezzi e
+      claim dei concorrenti riverificati il 30/11/2026 (Gynobase e WindDoctor
+      corretti).
 - [ ] `cos-e-cartella-clinica-elettronica-come-sceglierla` — keyPoints, fonti, FAQ.
 - [x] `come-sostituire-word-excel-studio-medico` — fatto il 2/11/2026 (riscritto,
       keyPoints, FAQ, link alla migrazione su preventivo).
@@ -88,8 +101,9 @@ quelli che portano download e richieste. Spuntare quando fatto, con la data.
       errore da Hammami 2018, fonti con DOI).
 - [x] `conservazione-cartella-clinica-studio-privato` — fatto il 2/11/2026
       (era in crescita su Search Console: +143% di clic).
-- [ ] `calcolo-eta-gestazionale-settimane-gravidanza` — keyPoints, fonti; niente
-      datazione dal CRL finché il bug dell'app non è corretto.
+- [x] `calcolo-eta-gestazionale-settimane-gravidanza` — fatto il 30/11/2026:
+      keyPoints, fonti (ISS 2026, ACOG CO 700, Robinson 1975), datazione dalla
+      CRL dell'app, corretta nella 1.5.1.
 - [ ] `percentili-crescita-pediatrici-oms-guida` — keyPoints, fonti.
 - [ ] `fse-2-0-obbligo-studi-privati-cosa-fare` — fatti normativi aggiornati,
       fonti; Corioli non invia al FSE.
@@ -152,6 +166,13 @@ Commerciali: gestionale per ginecologi · software ginecologia ostetricia ·
 cartella clinica ostetrica elettronica · gestionale per cardiologi · software
 ambulatorio cardiologico · gestionale medico dati in locale · migliori software
 gestionali per medici.
+
+Dal 30/11/2026, le varianti che hanno suggerimenti di Google (quindi cercate):
+software cardiologia · cartella clinica cardiologica · software ginecologia ·
+cartella clinica ginecologica · cartella ostetrica · gestionale studio medico ·
+miglior gestionale studio medico. E quella dello screenshot di Pablo: gestionale
+medico cardiologico (il 30/11 Google mostrava la home, terza, invece di
+`/cardiologia`: controllare che dopo i titoli nuovi esca la pagina giusta).
 
 Informative: calcolo QTc Bazett · CHA2DS2-VA calcolo · calcium score fasce
 Agatston · stima peso fetale Hadlock · flussimetria arteria ombelicale

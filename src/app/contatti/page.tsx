@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mail, MapPin, Phone, MessageSquare, Check } from "lucide-react";
 import Link from "next/link";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 
 const FieldCheck = ({ done }: { done: boolean }) =>
   done ? (
@@ -267,7 +267,7 @@ function ContattiContent({ isMigrationQuote }: { isMigrationQuote: boolean }) {
                    </div>
 
                    <div className="flex items-start gap-3 mt-2">
-                     <input type="checkbox" id="privacy" name="privacy" required disabled={sending} className="mt-1 w-4 h-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 disabled:opacity-60" />
+                     <input type="checkbox" id="privacy" name="privacy" required disabled={sending} className="mt-0.5 w-5 h-5 shrink-0 rounded border-gray-300 text-brand-600 focus:ring-brand-500 disabled:opacity-60" />
                      <label htmlFor="privacy" className="text-sm text-gray-500 leading-snug">
                        Acconsento al trattamento dei dati personali ai sensi del GDPR. Leggi la nostra <Link href="/privacy-policy" className="text-brand-600 hover:underline">Privacy Policy</Link>.
                      </label>

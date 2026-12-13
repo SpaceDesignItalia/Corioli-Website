@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 import { PRICE_MONTHLY, TRIAL_DAYS, pricingFaqs } from "./faqs";
 
 const included = [
@@ -108,7 +108,7 @@ export default function PricingPage() {
             >
               Inizia la prova gratuita di {TRIAL_DAYS} giorni
             </Link>
-            <p className="text-xs text-gray-400 text-center">
+            <p className="text-xs text-gray-500 text-center">
               Senza carta di credito &middot; Nessun addebito automatico
             </p>
 

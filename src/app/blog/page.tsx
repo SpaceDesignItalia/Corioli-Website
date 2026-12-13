@@ -101,7 +101,7 @@ export default function BlogPage() {
                className="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-medium text-gray-600 hover:border-brand-300 hover:text-brand-700 transition-colors"
              >
                {category.name}{" "}
-               <span className="text-gray-400">({category.count})</span>
+               <span className="text-gray-500">({category.count})</span>
              </Link>
            ))}
          </nav>

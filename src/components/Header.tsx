@@ -189,7 +189,8 @@ export default function Header() {
                 const isActive = isActiveLink(link.href);
                 return (
                   <Link key={link.name} href={link.href} className={clsx(
-                    "text-sm font-medium transition-colors whitespace-nowrap",
+                    // py/-my: area di tocco di 36px (iPad in orizzontale) senza cambiare la pillola.
+                    "text-sm font-medium transition-colors whitespace-nowrap py-2 -my-2",
                     isActive ? "text-brand-600" : "text-gray-800 hover:text-brand-700"
                   )}>
                     {link.name}

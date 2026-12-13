@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 import {
   ArrowRight,
   CheckCircle2,
@@ -579,7 +579,7 @@ export default function Home() {
                 </div>
                 <div className="text-3xl font-bold text-brand-600">
                   {savedHours}h
-                  <span className="text-lg font-normal text-brand-400">
+                  <span className="text-lg font-normal text-gray-500">
                     /anno
                   </span>
                 </div>
@@ -588,7 +588,7 @@ export default function Home() {
                 <div className="text-sm text-gray-500 mb-1">Visite</div>
                 <div className="text-3xl font-bold text-brand-600 mt-1">
                   +2
-                  <span className="text-lg font-normal text-brand-400">
+                  <span className="text-lg font-normal text-gray-500">
                     /sessione
                   </span>
                 </div>
@@ -669,7 +669,7 @@ export default function Home() {
                     <div className="bg-white rounded-xl p-4 sm:p-5 shadow-card flex flex-col justify-between sm:row-span-2 relative overflow-hidden">
                       <div className="relative z-10 flex justify-between items-start gap-2">
                         <div className="min-w-0">
-                          <div className="text-gray-400 text-[11px] font-bold uppercase tracking-wider mb-1">
+                          <div className="text-gray-500 text-[11px] font-bold uppercase tracking-wider mb-1">
                             Peso fetale (Hadlock)
                           </div>
                           <div className="text-xl sm:text-2xl font-bold text-gray-900 transition-all duration-300">
@@ -833,7 +833,7 @@ export default function Home() {
                     <div className="bg-white rounded-xl p-4 sm:p-5 shadow-card flex flex-col justify-between sm:row-span-2 relative overflow-hidden">
                       <div className="relative z-10 flex justify-between items-start gap-2">
                         <div className="min-w-0">
-                          <div className="text-gray-400 text-[11px] font-bold uppercase tracking-wider mb-1">
+                          <div className="text-gray-500 text-[11px] font-bold uppercase tracking-wider mb-1">
                             Elettrocardiogramma
                           </div>
                           <div className="text-xl sm:text-2xl font-bold text-gray-900 transition-all duration-300">

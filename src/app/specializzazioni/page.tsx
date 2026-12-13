@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Gestionale medico per ginecologia, cardiologia e pediatria",
+  // Sotto i ~60 caratteri con " | Corioli": la pediatria resta nella description.
+  title: "Gestionale medico per ginecologia e cardiologia",
   description: "Le edizioni di Corioli per specialità: ginecologia e ostetricia e cardiologia disponibili, pediatria in sviluppo. Cosa contiene ciascuna.",
   alternates: {
     canonical: "/specializzazioni",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import posthog from "posthog-js";
+import { posthog } from "@/lib/posthog-client";
 
 export default function FeaturesCta() {
   return (
